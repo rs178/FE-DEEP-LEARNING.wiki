@@ -8,8 +8,8 @@
 **The Junior Explanation:**
 "The Internet is a global network of computers connected together. It allows us to browse the web, send emails, and stream video. It’s essentially 'The Cloud'."
 
-### **The Lead Engineer Explanation:**
-"The Internet is a **physical infrastructure** rely mostly on submarine fiber-optic cables. It is a decentralized 'network of networks.'
+> ### **The Lead Engineer Explanation:**
+> "The Internet is a **physical infrastructure** rely mostly on submarine fiber-optic cables. It is a decentralized 'network of networks.'
 
 There is a critical distinction between:
 > 1.  **The Internet:** The infrastructure (cables, routers, switches, BGP routing).
