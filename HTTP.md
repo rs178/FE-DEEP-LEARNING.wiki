@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Sure — here is a clear, concise, <strong>end-to-end summary</strong> of what HTTP is, why it matters, how it fits into loading a web page, and how HTTP/1.1 vs HTTP/2 vs HTTP/3 differ. I’ll also cover <strong>TCP handshakes</strong>, <strong>ACKs</strong>, and what happens if they didn’t exist.</p>
+<!--StartFragment--><html><head></head><body>
 <hr>
 <h1>✅ <strong>What is HTTP?</strong></h1>
 <p><strong>HTTP (HyperText Transfer Protocol)</strong> is the protocol used by browsers and servers to communicate.<br>
