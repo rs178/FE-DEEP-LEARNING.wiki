@@ -145,3 +145,284 @@ HTTP/3 | QUIC (over UDP)
 
 </body>
 </html>
+
+
+Here you go — **all 3 requested items**:
+
+1. **A diagram/flowchart of how a webpage loads**
+2. **A visual-style comparison of HTTP/1.1 vs HTTP/2 vs HTTP/3**
+3. **An HTTP cheat sheet for interviews**
+
+Everything is optimized to be easy to remember and technically accurate.
+
+---
+
+# ✅ **1) DIAGRAM — How a Webpage Loads (Step-by-Step Flowchart)**
+
+```
+User enters URL
+       │
+       ▼
++----------------+
+| 1. DNS Lookup  |
++----------------+
+ Browser asks DNS: “What IP is example.com?”
+       │
+       ▼
++--------------------------+
+| 2. Establish Connection  |
++--------------------------+
+ Depending on protocol:
+  • HTTP/1.1 → TCP 3-way handshake
+  • HTTP/2   → TCP 3-way handshake
+  • HTTP/3   → QUIC (UDP; faster setup)
+       │
+       ▼
++------------------+
+| 3. TLS Handshake |
++------------------+
+ If HTTPS:
+  • Exchange keys
+  • Encrypt connection (TLS 1.2/1.3)
+       │
+       ▼
++---------------------------+
+| 4. Send HTTP Request      |
++---------------------------+
+ Example:
+   GET / HTTP/1.1
+   Host: example.com
+       │
+       ▼
++---------------------------+
+| 5. Server Sends Response  |
++---------------------------+
+ Example:
+   200 OK
+   <html> ... </html>
+       │
+       ▼
++---------------------+
+| 6. Browser Parses   |
++---------------------+
+ HTML → DOM
+ CSS → CSSOM
+ JS → JS engine
+       │
+       ▼
++---------------------------+
+| 7. Additional Requests    |
++---------------------------+
+ CSS, JS, images, fonts, icons, etc.
+ (Depends on HTTP version: 1/2/3)
+       │
+       ▼
++------------------------+
+| 8. Construct Render    |
+|    Tree (DOM+CSSOM)    |
++------------------------+
+       │
+       ▼
++------------------------+
+| 9. Layout (calculate   |
+|    size/position)      |
++------------------------+
+       │
+       ▼
++------------------------+
+| 10. Paint & Composite  |
++------------------------+
+       │
+       ▼
+   Webpage visible
+```
+
+---
+
+# ✅ **2) VISUAL COMPARISON — HTTP/1.1 vs HTTP/2 vs HTTP/3**
+
+### **A. High-level differences (visual chart)**
+
+```
+              ┌────────────────────┬───────────────────┬────────────────────┐
+              │    HTTP/1.1         │     HTTP/2        │      HTTP/3        │
+┌─────────────┼────────────────────┼───────────────────┼────────────────────┤
+│ Transport   │ TCP                │ TCP               │ QUIC (UDP)         │
+│ Layer       │ (slow handshakes)  │ (same old TCP)    │ (fast, no HOL)     │
+├─────────────┼────────────────────┼───────────────────┼────────────────────┤
+│ Parallelism │ ❌ Limited          │ ✔ Multiplexed     │ ✔ Multiplexed       │
+│             │ ~6 connections      │ 1 connection      │ 1 connection        │
+├─────────────┼────────────────────┼───────────────────┼────────────────────┤
+│ HOL Block   │ ✔ Yes (TCP+HTTP)   │ ✔ At TCP layer    │ ❌ None             │
+│             │                    │ (big issue)        │ (streams independent) │
+├─────────────┼────────────────────┼───────────────────┼────────────────────┤
+│ Headers     │ ❌ Large text       │ ✔ HPACK (compressed) │ ✔ QPACK (better) |
+├─────────────┼────────────────────┼───────────────────┼────────────────────┤
+│ Server Push │ ❌ No               │ ✔ Yes             │ ✔ Yes              │
+├─────────────┼────────────────────┼───────────────────┼────────────────────┤
+│ Setup Time  │ Slow (3 WH + TLS)  │ Slow-ish          │ Fast (0-RTT/1-RTT) |
+├─────────────┼────────────────────┼───────────────────┼────────────────────┤
+│ Best Use    │ Legacy websites    │ Modern web        │ High-performance   │
+└─────────────┴────────────────────┴───────────────────┴────────────────────┘
+```
+
+---
+
+### **B. How the connections work (visual)**
+
+#### HTTP/1.1 (multiple connections, blocking)
+
+```
+ TCP Conn 1: [req1 → resp1][req4 → resp4]
+ TCP Conn 2: [req2 → resp2]
+ TCP Conn 3: [req3 → resp3]
+
+ ~6 connections max; slow requests block others
+```
+
+#### HTTP/2 (multiplexing on a single TCP connection)
+
+```
+ Single TCP connection:
+   [frame(stream1)]
+   [frame(stream3)]
+   [frame(stream1)]
+   [frame(stream2)]  ... interleaved
+
+ Many parallel streams over 1 connection
+```
+
+#### HTTP/3 (QUIC — multiplexed without TCP blocking)
+
+```
+ QUIC connection:
+   stream 1: independent 
+   stream 2: independent
+   stream 3: independent
+
+ Packet loss affects only one stream, not the whole connection
+```
+
+---
+
+# ✅ **3) HTTP CHEAT SHEET (Interview-Ready Summary)**
+
+## 📌 **What is HTTP?**
+
+HTTP is the application-layer protocol used for communication between browsers and servers. It defines how clients request resources and how servers respond.
+
+---
+
+## 📌 **Why is HTTP important?**
+
+* Essential for loading all web content
+* Manages caching, authentication, cookies
+* Affects site performance
+* Foundation of APIs and websites
+
+---
+
+## 📌 **HTTP/1.1**
+
+**Transport:** TCP
+**Characteristics:**
+
+* Text-based, simple
+* 1 request at a time per connection
+* Browser limits connections (~6 per domain)
+* Head-of-line blocking
+* Needed hacks: bundling, sprites, domain sharding
+
+**Problems:** Slow with many resources.
+
+---
+
+## 📌 **HTTP/2**
+
+**Transport:** TCP
+**Major improvements:**
+
+* Multiplexing (many parallel streams)
+* Binary framing
+* HPACK header compression
+* Prioritization
+* Server push (rarely used well)
+
+**Remaining problem:** TCP transport HOL blocking.
+
+---
+
+## 📌 **HTTP/3**
+
+**Transport:** QUIC (UDP)
+**Fixes:**
+
+* Removes TCP head-of-line blocking
+* Faster connection setup (0-RTT)
+* Better packet loss handling
+* QPACK headers
+* Faster mobile performance (connection survives IP change)
+
+This is the future default.
+
+---
+
+## 📌 **What is ACK?**
+
+**ACK = Acknowledgement packet.**
+Used by TCP to confirm receipt of data:
+
+* Ensures reliability
+* Triggers retransmission if missing
+* Enforces ordering
+
+---
+
+## 📌 **What is the TCP 3-way handshake?**
+
+1. **SYN** → client → “I want to connect.”
+2. **SYN-ACK** → server → “Okay.”
+3. **ACK** → client → “Let’s communicate.”
+
+Used before any HTTP request.
+Ensures a valid, synchronized connection.
+
+---
+
+## 📌 **What if handshake didn’t exist?**
+
+* No guarantee server is ready
+* No reliability
+* No sequence numbers
+* Data loss or corruption
+* Susceptible to spoofing
+  HTTP could not function.
+
+---
+
+## 📌 **How HTTP fits when loading a page**
+
+HTTP:
+
+* Sends GET/POST requests
+* Retrieves HTML
+* Fetches CSS/JS/images
+* Provides caching instructions
+* Supports cookies/auth
+
+Transport protocol (TCP/QUIC) carries HTTP messages across the network.
+
+---
+
+## 📌 **Rendering Pipeline Summary**
+
+1. **HTML → DOM**
+2. **CSS → CSSOM**
+3. **JS runs → modifies DOM**
+4. **DOM + CSSOM → Render Tree**
+5. **Layout**
+6. **Paint**
+7. **Composite**
+
+---
+
