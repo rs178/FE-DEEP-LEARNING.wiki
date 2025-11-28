@@ -425,4 +425,10 @@ Transport protocol (TCP/QUIC) carries HTTP messages across the network.
 7. **Composite**
 
 ---
+## 🚀 HTTP Interview Questions: The Lead Engineer's Guide
+## 1. The Core Question: HTTP/1.1 vs HTTP/2 vs HTTP/3
+| Question | Junior Answer | Lead Answer |
+|---------|----------------|-------------|
+| Compare HTTP/1.1, HTTP/2, and HTTP/3. Why did we need to evolve the protocol? | HTTP/1.1 opens a new TCP connection for every file, which is slow. HTTP/2 uses one connection for everything. HTTP/3 is the newest and fastest. | The evolution was driven by overcoming Round-Trip Time (RTT) latency and Head-of-Line (HoL) Blocking.<br><br>HTTP/1.1 suffered from **application-layer HoL Blocking**, requiring hacks like domain sharding.<br><br>HTTP/2 introduced **multiplexing**, eliminating application-layer HoL but shifting HoL Blocking to the **transport layer (TCP)** — if one TCP packet is lost, all streams stall.<br><br>HTTP/3 (QUIC) moves to **UDP**, enabling independent stream delivery, removing transport-layer HoL Blocking, and merging TCP+TLS handshakes into a single RTT. |
+| Explain Head-of-Line Blocking and how HTTP/2 tried to solve it. | HoL Blocking happens when one slow request holds up others. In HTTP/1.1, the browser limits requests, so if the first one is slow, the others can't start. | HoL Blocking occurs at **two layers**:<br><br>• **HTTP/1.1 application layer:** sequential requests over limited connections.<br>• **HTTP/2 transport layer:** multiplexing allows concurrent streams, but TCP still enforces ordering. If one packet is dropped, **all streams stall** until retransmission.<br><br>This limitation of TCP is a major reason for HTTP/3’s shift to UDP, where QUIC provides per-stream reliability and avoids transport-layer HoL entirely. |
 
