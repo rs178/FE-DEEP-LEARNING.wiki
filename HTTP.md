@@ -387,43 +387,46 @@ Used by TCP to confirm receipt of data:
 Used before any HTTP request.
 Ensures a valid, synchronized connection.
 
-In the TCP 3-way handshake, SYN stands for “Synchronize”.
+In the TCP 3-way handshake, **SYN** stands for **“Synchronize”**.
 
 It’s a control flag used to start a TCP connection.
 
-🔌 What SYN Does in the 3-Way Handshake
+---
 
-When one computer wants to start a TCP connection with another, it sends a SYN packet to say:
+## 🔌 **What SYN Does in the 3-Way Handshake**
 
-“I want to start a connection, and here is my starting sequence number.”
+When one computer wants to start a TCP connection with another, it sends a **SYN** packet to say:
 
-3-Way Handshake Steps
+> “I want to start a connection, and here is my starting sequence number.”
 
-SYN
+### **3-Way Handshake Steps**
 
-Client → Server
+1. **SYN**
 
-“I want to connect. Let’s sync sequence numbers.”
+   * Client → Server
+   * “I want to connect. Let’s sync sequence numbers.”
 
-SYN-ACK
+2. **SYN-ACK**
 
-Server → Client
+   * Server → Client
+   * “Got it. Here’s my sequence number. Let’s sync.”
 
-“Got it. Here’s my sequence number. Let’s sync.”
+3. **ACK**
 
-ACK
+   * Client → Server
+   * “Confirmed. Connection established.”
 
-Client → Server
+---
 
-“Confirmed. Connection established.”
+## 🔑 Why SYN Is Important
 
-🔑 Why SYN Is Important
+* It initializes sequence numbers.
+* It ensures both sides agree on how data will be sent.
+* It prevents old, duplicate connections from interfering.
 
-It initializes sequence numbers.
+---
 
-It ensures both sides agree on how data will be sent.
 
-It prevents old, duplicate connections from interfering.
 ---
 
 ## 📌 **What if handshake didn’t exist?**
