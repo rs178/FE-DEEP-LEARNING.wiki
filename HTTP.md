@@ -465,10 +465,75 @@ Transport protocol (TCP/QUIC) carries HTTP messages across the network.
 7. **Composite**
 
 ---
+
+**Domain sharding** is a technique used in web performance optimization where a website’s static resources (like images, scripts, CSS files) are distributed across multiple subdomains to increase the number of parallel downloads a browser can make.
+
+---
+
+## 🌐 Why is it needed?
+
+Older browsers (like early versions of Chrome, Firefox, IE) limited the number of simultaneous connections per domain (usually 6).
+So if a page needed 50 images, the browser could download only 6 at a time → making the page slow.
+
+Domain sharding solved this.
+
+---
+
+## ⚙️ How it works
+
+Instead of serving all resources from:
+
+```
+https://example.com
+```
+
+You spread them across:
+
+```
+https://img1.example.com
+https://img2.example.com
+https://static.example.com
+```
+
+The browser treats each as a separate domain → allowing more parallel downloads → faster page loads.
+
+---
+
+## 📌 Example
+
+A webpage might load:
+
+* CSS from `static1.example.com`
+* Images from `img.example.com`
+* Scripts from `js.example.com`
+
+Each subdomain allows 6 connections → 18 parallel downloads instead of 6.
+
+---
+
+## 📉 Why domain sharding is less common today
+
+Modern web technologies made it mostly unnecessary:
+
+* HTTP/2 supports multiplexing (many streams over one connection)
+* Browsers handle more parallelism automatically
+* Too many domains increase DNS lookup time and TLS handshake overhead
+
+So now, developers often use **one domain** with HTTP/2 or HTTP/3 to maximize efficiency.
+
+---
+
+## 📝 Interview-style answer
+
+> **Domain sharding** is a performance optimization technique used mostly in the HTTP/1.1 era. It works by distributing resources across multiple subdomains to bypass browser limits on concurrent connections per domain. Modern HTTP/2/3 make this largely obsolete due to multiplexing, which allows many parallel requests over a single connection.
+
+---
+
+
 ## 🚀 HTTP Interview Questions: The Lead Engineer's Guide
 ## 1. The Core Question: HTTP/1.1 vs HTTP/2 vs HTTP/3
 | Question | Junior Answer | Lead Answer |
 |---------|----------------|-------------|
-| Compare HTTP/1.1, HTTP/2, and HTTP/3. Why did we need to evolve the protocol? | HTTP/1.1 opens a new TCP connection for every file, which is slow. HTTP/2 uses one connection for everything. HTTP/3 is the newest and fastest. | The evolution was driven by overcoming Round-Trip Time (RTT) latency and Head-of-Line (HoL) Blocking.<br><br>HTTP/1.1 suffered from **application-layer HoL Blocking**, requiring hacks like domain sharding.<br><br>HTTP/2 introduced **multiplexing**, eliminating application-layer HoL but shifting HoL Blocking to the **transport layer (TCP)** — if one TCP packet is lost, all streams stall.<br><br>HTTP/3 (QUIC) moves to **UDP**, enabling independent stream delivery, removing transport-layer HoL Blocking, and merging TCP+TLS handshakes into a single RTT. |
+| Compare HTTP/1.1, HTTP/2, and HTTP/3. Why did we need to evolve the protocol? | HTTP/1.1 opens a new TCP connection for every file, which is slow. HTTP/2 uses one connection for everything. HTTP/3 is the newest and fastest. | The evolution was driven by overcoming Round-Trip Time (RTT) latency and Head-of-Line (HoL) Blocking.<br><br>HTTP/1.1 suffered from **application-layer HoL Blocking**, requiring hacks like domain sharding(Domain sharding is a performance optimization technique used mostly in the HTTP/1.1 era. It works by distributing resources across multiple subdomains to bypass browser limits on concurrent connections per domain. Modern HTTP/2/3 make this largely obsolete due to multiplexing, which allows many parallel requests over a single connection.).<br><br>HTTP/2 introduced **multiplexing**, eliminating application-layer HoL but shifting HoL Blocking to the **transport layer (TCP)** — if one TCP packet is lost, all streams stall.<br><br>HTTP/3 (QUIC) moves to **UDP**, enabling independent stream delivery, removing transport-layer HoL Blocking, and merging TCP+TLS handshakes into a single RTT. |
 | Explain Head-of-Line Blocking and how HTTP/2 tried to solve it. | HoL Blocking happens when one slow request holds up others. In HTTP/1.1, the browser limits requests, so if the first one is slow, the others can't start. | HoL Blocking occurs at **two layers**:<br><br>• **HTTP/1.1 application layer:** sequential requests over limited connections.<br>• **HTTP/2 transport layer:** multiplexing allows concurrent streams, but TCP still enforces ordering. If one packet is dropped, **all streams stall** until retransmission.<br><br>This limitation of TCP is a major reason for HTTP/3’s shift to UDP, where QUIC provides per-stream reliability and avoids transport-layer HoL entirely. |
 
