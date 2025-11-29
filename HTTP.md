@@ -465,7 +465,7 @@ Transport protocol (TCP/QUIC) carries HTTP messages across the network.
 7. **Composite**
 
 ---
-
+## domain sharding
 **Domain sharding** is a technique used in web performance optimization where a website’s static resources (like images, scripts, CSS files) are distributed across multiple subdomains to increase the number of parallel downloads a browser can make.
 
 ---
