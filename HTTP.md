@@ -546,3 +546,43 @@ So now, developers often use **one domain** with HTTP/2 or HTTP/3 to maximize ef
 | How do you ensure users get the latest JavaScript file immediately, but cache the rest? | Short cache for HTML, long cache for hashed JS/CSS. | Strategy: Fingerprinting + Immutability.<br/><br/>• HTML → no-cache<br/>• app.[hash].js → max-age=31536000, immutable<br/><br/>Fixing bugs = deploy new hash (no cache purge needed). |
 | What are conditional requests and why are they important? | Browser uses ETag + If-None-Match to check if a file changed. | Saves bandwidth. 304 responses avoid resending large assets.<br/><br/>Use ETags or Last-Modified for all non-immutable assets. |
 | What are `<link rel='preload'>` and `<link rel='preconnect'>`? | Preload downloads a file early. Preconnect starts DNS/TCP early. | Critical for improving FCP and LCP.<br/><br/>• preconnect → starts DNS + TCP + TLS early<br/>• preload → fetches critical resources early (fonts, LCP image, critical JS) |
+
+## QUIC
+QUIC (which originally stood for **Quick UDP Internet Connections**) is a next-generation **transport layer network protocol** designed to replace the decades-old TCP (Transmission Control Protocol) for web traffic.
+
+It is the foundation of **HTTP/3**, the latest version of the Hypertext Transfer Protocol. QUIC's primary goal is to significantly reduce latency and improve resilience, especially on unreliable or congested mobile networks.
+
+## 🔑 Key Features and Advantages Over TCP/TLS
+
+As a lead front-end engineer, I see QUIC as the architectural answer to the biggest performance limitations of HTTP/2 running over TCP.
+
+### 1. Built on UDP for Flexibility
+Unlike TCP, which is complex and deeply integrated into operating system kernels, QUIC runs over the simpler **User Datagram Protocol (UDP)**.
+
+* **Customization:** By handling reliability, congestion control, and ordering in the application layer (on top of UDP), QUIC can evolve rapidly and be updated directly by web servers and browsers without needing OS updates—a massive advantage for quick deployment.
+* **Reliability:** Although UDP is inherently unreliable (connectionless), **QUIC adds reliability features** (like packet retransmission and acknowledgments) on top, ensuring the integrity of data transfer, similar to TCP.
+
+### 2. Elimination of Head-of-Line Blocking (HOLB)
+This is the single most critical performance benefit.
+
+* **The Problem:** In HTTP/2 over TCP, if a single TCP packet is lost, the entire connection buffers and waits for that packet to be retransmitted, blocking all subsequent data streams on that connection—even if they weren't in the lost packet.
+* **The QUIC Solution:** QUIC uses **independent streams**. If a packet for one stream is lost, only that stream is paused for retransmission, while all other streams within the same connection continue to be processed and delivered. This is key for streaming, gaming, and any application with concurrent data flows.
+
+### 3. Faster Connection Establishment (0-RTT)
+QUIC drastically reduces the time it takes to establish a secure connection, saving one or two full network round-trips.
+
+* **Combined Handshake:** QUIC integrates the initial transport handshake (like the TCP three-way handshake) and the **TLS 1.3 cryptographic handshake** into a single step. For a new connection, this often requires **one round-trip time (1-RTT)**, which is faster than the multiple round trips required for TCP + TLS.
+* **Zero Round-Trip Time (0-RTT):** For clients reconnecting to a server they have recently accessed, QUIC can use pre-shared secrets to send application data immediately in the very first packet, eliminating the connection delay entirely.
+
+### 4. Built-in Security and Encryption
+Security is mandatory in QUIC and is an inherent part of the protocol, not an optional layer.
+
+* **Mandatory TLS 1.3:** All QUIC connections are encrypted by default using TLS 1.3.
+* **Increased Privacy:** QUIC encrypts more of the transport metadata (headers) than standard TLS/TCP, hiding information from middleboxes and network observers, which enhances user privacy.
+
+### 5. Connection Migration
+QUIC connections are identified by a persistent **Connection ID** rather than the traditional four-tuple (Source IP, Source Port, Destination IP, Destination Port).
+
+* **Mobile Resilience:** If a user is on a mobile device and switches networks (e.g., moves from Wi-Fi to a 4G cellular signal), their IP address changes. TCP connections would be severed and have to restart. A QUIC connection can **seamlessly migrate** to the new IP address while maintaining the session state, leading to a much smoother user experience.
+
+QUIC is currently leveraged heavily by major web services like Google, YouTube, and Cloudflare to power high-performance, low-latency applications, particularly for mobile and global users. 
