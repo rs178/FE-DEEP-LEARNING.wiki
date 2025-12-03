@@ -1026,22 +1026,6 @@ modulepreload | Modern JS modules | High | Preload module graph
 <p>News sites</p>
 </li>
 </ul>
-<hr>
-<h1>If you want, I can also provide:</h1>
-<ul>
-<li>
-<p>Code templates for real projects</p>
-</li>
-<li>
-<p>A diagram showing browser loading timeline</p>
-</li>
-<li>
-<p>Guidance on how to use Resource Hints with React/Vite/Next.js/Svelte</p>
-</li>
-<li>
-<p>Examples of good vs bad usage</p>
-</li>
-</ul>
-<p>Just tell me!</p></body></html><!--EndFragment-->
+
 </body>
 </html>
