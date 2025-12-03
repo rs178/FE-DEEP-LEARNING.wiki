@@ -1029,3 +1029,91 @@ modulepreload | Modern JS modules | High | Preload module graph
 
 </body>
 </html>
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Here is your content reformatted in a clean, GitHub-Wiki–friendly format (no emojis, no extra styling, no distractions). You can copy-paste directly into a GitHub Wiki page.</p>
+<hr>
+<h1>Resource Hints Overview</h1>
+<p>Resource Hints are HTML link types that act as instructions to the browser, telling it about resources that will be needed soon but that the browser would not naturally discover until later in the parsing process. They allow you to shift the network workload of fetching critical resources earlier in the page load timeline, improving performance metrics such as <strong>Time to Interactive (TTI)</strong> and <strong>Largest Contentful Paint (LCP)</strong>.</p>
+<p>As a lead front-end engineer, I view Resource Hints as essential tools for controlling the <strong>Critical Request Path</strong>.</p>
+<hr>
+<h2>Core Resource Hints</h2>
+<p>There are four primary resource hints, each targeting a different stage of the network lifecycle:</p>
+
+Hint Type | What It Does | Target Stage | Key Use Case
+-- | -- | -- | --
+preconnect | Starts early connection setup (DNS, TCP, TLS) for a domain. | Connection | External APIs, CDNs, or cross-origin fonts.
+dns-prefetch | Performs an early DNS lookup. | Resolution | Fallback for preconnect or for multiple third-party domains used later.
+preload | Fetches a high-priority resource (font, CSS, etc.) for current page use. | Fetching & Caching | Critical CSS, fonts, or JS needed early.
+prefetch | Fetches a resource for future navigation. | Fetching & Caching | Assets/pages likely needed next.
+
+
+<hr>
+<h2>Detailed Explanations</h2>
+<h3>1. preconnect</h3>
+<p><strong>Mechanism:</strong><br>
+Initiates DNS lookup, TCP handshake, and TLS negotiation early.</p>
+<p><strong>Utility:</strong><br>
+Useful for assets on external origins such as Google Fonts or CDNs. Saves up to three full network round-trips for cross-origin requests.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;link rel="preconnect" href="https://fonts.gstatic.com"&gt;
+</code></pre>
+<hr>
+<h3>2. dns-prefetch</h3>
+<p><strong>Mechanism:</strong><br>
+Performs only the DNS lookup.</p>
+<p><strong>Utility:</strong><br>
+Low-overhead fallback for browsers without <code inline="">preconnect</code>, or for non-critical domains needed later in the page or session.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;link rel="dns-prefetch" href="https://www.google-analytics.com"&gt;
+</code></pre>
+<hr>
+<h3>3. preload</h3>
+<p><strong>Mechanism:</strong><br>
+Tells the browser to fetch a resource with high priority. The resource is stored in cache but not executed until needed.</p>
+<p><strong>Utility:</strong><br>
+Prevents render-blocking issues and improves LCP.</p>
+<ul>
+<li>
+<p><strong>CSS:</strong> Preload ensures the CSS is fetched early during HTML parsing.</p>
+</li>
+<li>
+<p><strong>Fonts:</strong> Preload avoids FOUT (Flash of Unstyled Text) by making fonts available before CSS loads.</p>
+</li>
+</ul>
+<p><strong>Example (preloading CSS):</strong></p>
+<pre><code class="language-html">&lt;link rel="preload" href="/styles/critical.css" as="style"&gt;
+&lt;link rel="stylesheet" href="/styles/critical.css"&gt;
+</code></pre>
+<hr>
+<h3>4. prefetch</h3>
+<p><strong>Mechanism:</strong><br>
+Downloads a resource with low priority when the browser is idle.</p>
+<p><strong>Utility:</strong><br>
+Useful for predicted future navigations; improves perceived speed for next-page loads.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-html">&lt;link rel="prefetch" href="/products/detail-page.html"&gt;
+</code></pre>
+<hr>
+<h2>Performance Impact</h2>
+<p>Resource hints help decouple <strong>resource discovery</strong> from <strong>resource fetching</strong>, improving performance in several ways:</p>
+<ol>
+<li>
+<p><strong>Reduced Latency:</strong><br>
+<code inline="">preconnect</code> shifts DNS/TCP/TLS costs out of the critical path.</p>
+</li>
+<li>
+<p><strong>Improved Rendering:</strong><br>
+<code inline="">preload</code> ensures critical fonts and CSS are available immediately, improving <strong>FCP</strong> and <strong>LCP</strong>.</p>
+</li>
+<li>
+<p><strong>Enhanced User Experience:</strong><br>
+<code inline="">prefetch</code> prepares future page assets, making navigation feel instant.</p>
+</li>
+</ol>
+<p><strong>Best Practice:</strong><br>
+Use <code inline="">preconnect</code> for critical cross-origin connections and <code inline="">preload</code> for essential same-origin assets. Use hints sparingly to avoid overwhelming the browser’s request queue.</p>
+<hr>
+</body></html><!--EndFragment-->
+</body>
+</html>
