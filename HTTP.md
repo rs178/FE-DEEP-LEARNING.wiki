@@ -1117,3 +1117,60 @@ Use <code inline="">preconnect</code> for critical cross-origin connections and 
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+Here is a clean, concise summary you can copy-paste into a GitHub Wiki:
+
+---
+
+## Domain Names — Core Concepts
+
+### **What is a Domain Name?**
+
+A domain name is a human-readable address (e.g., `google.com`) that maps to a numerical IP address. It allows users to reach websites without remembering complex IP numbers. DNS translates domain names into IP addresses during a DNS lookup.
+
+### **Who Manages Domain Names?**
+
+Domain names are overseen by **domain registries**, which delegate reservations to **domain registrars**. Anyone can register a domain through a registrar. There are over 300 million active domain names.
+
+### **Domain Name vs URL**
+
+A **URL** includes:
+
+* The **protocol** (`https`)
+* The **domain name** (`cloudflare.com`)
+* The **path** (`/learning/`)
+
+Example:
+`https://cloudflare.com/learning/`
+
+### **Parts of a Domain Name**
+
+Domain names are divided into sections (right → left goes general → specific):
+
+* **TLD (Top-Level Domain):** `.com`, `.net`, `.org`, `.uk`, `.jp`
+* **2LD (Second-Level Domain):** e.g., `google` in `google.com`, or `co` in `google.co.uk`
+* **3LD (Third-Level Domain):** e.g., `google` in `google.co.uk`
+
+Example breakdowns:
+
+* `google.com` → TLD: `.com`, 2LD: `google`
+* `google.co.uk` → TLD: `.uk`, 2LD: `.co`, 3LD: `google`
+
+### **Domain Security**
+
+A registrar manages renewals and expiration notices. Choosing a trustworthy registrar is important to avoid:
+
+* **Domain squatting** (buying expired domains to resell at high prices)
+* **Domain hijacking**
+
+Use reputable registrars to ensure domain ownership security.
+
+### **Quick FAQs**
+
+* **DNS:** Converts domain names into IP addresses.
+* **IP Address:** Numerical identifier used by computers on the internet.
+* **Domain Registration:** Reserving a unique domain name via a registrar.
+
+---
+
+
