@@ -1173,4 +1173,125 @@ Use reputable registrars to ensure domain ownership security.
 
 ---
 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Here’s a summary of the main ideas from those three sources about <strong>domain names</strong> and <strong>URLs</strong>.</p>
+<hr>
+<h2>🎯 What is a Domain Name</h2>
+<ul>
+<li>
+<p>A <strong>domain name</strong> is a human-readable address used to locate a website on the Internet instead of a numeric IP address (like <code inline="">192.0.2.172</code> or an IPv6). (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com" title="What is a Domain Name? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+<li>
+<p>Domain names are structured hierarchically: parts separated by dots, read right-to-left from general → specific. (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com" title="What is a Domain Name? - Learn web development | MDN">MDN Web Docs</a>)</p>
+<ul>
+<li>
+<p>The rightmost part is the <strong>Top-Level Domain (TLD)</strong> (e.g. <code inline="">.com</code>, <code inline="">.org</code>, country codes like <code inline="">.us</code>, <code inline="">.fr</code>). (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com" title="What is a Domain Name? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+<li>
+<p>To the left is the <strong>Second-Level Domain</strong> (SLD) — e.g. in <code inline="">example.com</code>, “example” is the SLD. (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com" title="What is a Domain Name? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+<li>
+<p>Optionally there may be additional parts (subdomains or third-level domains), e.g. <code inline="">sub.example.com</code>. (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com" title="What is a Domain Name? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Registering a domain name doesn’t mean you “own” it permanently — you pay for the right to use it for a period of time, and you must renew to keep it. (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com" title="What is a Domain Name? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+<li>
+<p>When you type the domain name in a browser, a process called a <strong>DNS lookup</strong> translates that domain name into the numerical IP address of the server hosting the website. This makes the site reachable. (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com" title="What is a Domain Name? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+</ul>
+<p>Why domain names matter: they make addresses easy to remember, help with branding, avoid the need for users to handle obscure numeric IPs, and provide structure and management to the web via registrars/registries. (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com" title="What is a Domain Name? - Learn web development | MDN">MDN Web Docs</a>)</p>
+<hr>
+<h2>🔗 What is a URL</h2>
+<ul>
+<li>
+<p>A <strong>URL</strong> (Uniform Resource Locator) is a full address that points to a <strong>unique resource</strong> on the Internet — like a webpage, an image, a file, etc. (<a href="https://developer.mozilla.org/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL?utm_source=chatgpt.com" title="What is a URL? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+<li>
+<p>A URL includes multiple components: at minimum a <strong>scheme/protocol</strong> (e.g. <code inline="">https://</code>), an <strong>authority</strong> (which often includes a domain name), and optionally a <strong>path</strong>, <strong>parameters</strong>, and <strong>anchor</strong>. (<a href="https://developer.mozilla.org/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL?utm_source=chatgpt.com" title="What is a URL? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+<li>
+<p>For example: in <code inline="">https://developer.mozilla.org/en-US/docs/Learn_web_development/</code>, the scheme is <code inline="">https</code>, the domain name (authority) is <code inline="">developer.mozilla.org</code>, and <code inline="">/en-US/docs/Learn_web_development/</code> is the path to a specific resource. (<a href="https://developer.mozilla.org/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL?utm_source=chatgpt.com" title="What is a URL? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+<li>
+<p>Browsers use URLs to know exactly which resource to retrieve from the web server. Typing a URL into the address bar or clicking a link directs the browser to that resource. (<a href="https://developer.mozilla.org/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL?utm_source=chatgpt.com" title="What is a URL? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+</ul>
+<hr>
+<h2>⚠️ Domain Name vs URL — Key Differences</h2>
+
+Concept | What it is | Example role
+-- | -- | --
+Domain Name | A human-friendly identifier for a website’s server, used in DNS lookups. | mozilla.org, cloudflare.com
+URL | A full web address that tells the browser how to reach a specific resource (page, image, file) — includes protocol, domain (or authority), and path (plus optional extras). | https://cloudflare.com/learning/
+
+
+<ul>
+<li>
+<p>A URL <strong>always includes</strong> a domain name (or other authority), but a domain name by itself is not a complete URL. (<a href="https://www.cloudflare.com/en-gb/learning/dns/glossary/what-is-a-domain-name/" title="What is a domain name? | Domain names vs. URLs | Cloudflare">Cloudflare</a>)</p>
+</li>
+<li>
+<p>Think of a domain name as the “street name” or “town name” of a website, while a URL is like the full postal address — house number, street, city, ZIP, etc.</p>
+</li>
+</ul>
+<hr>
+<h2>🧩 Why Both Exist &amp; How They Work Together</h2>
+<ul>
+<li>
+<p>Domain names exist to give people easy-to-remember identifiers instead of raw IPs. They are translated into IP addresses via the Domain Name System (DNS). (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com" title="What is a Domain Name? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+<li>
+<p>But domain names are only coarse: they point to a host (server) or a site. To access a <strong>specific resource</strong> — a particular page, image, or document — you need a URL. That’s why URLs combine the domain name plus extra information (path, protocol…). (<a href="https://developer.mozilla.org/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL?utm_source=chatgpt.com" title="What is a URL? - Learn web development | MDN">MDN Web Docs</a>)</p>
+</li>
+<li>
+<p>Without domain names, users would have to type or remember numeric IPs. Without URLs, we’d lack a standardized way to refer to individual resources — both are essential for the usability and structure of the web.</p>
+</li>
+</ul>
+<hr>
+<p>If you like, I can also <strong>show a few concrete examples</strong>, breaking a few sample URLs into their components to illustrate — it often helps make the difference <em>very</em> clear. Do you want me to build that for you now?</p></body></html><!--EndFragment-->
+</body>
+</html>Here’s a summary of the main ideas from those three sources about **domain names** and **URLs**.
+
+---
+
+## 🎯 What is a Domain Name
+
+* A **domain name** is a human-readable address used to locate a website on the Internet instead of a numeric IP address (like `192.0.2.172` or an IPv6). ([[MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com)][1])
+* Domain names are structured hierarchically: parts separated by dots, read right-to-left from general → specific. ([[MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com)][1])
+
+  * The rightmost part is the **Top-Level Domain (TLD)** (e.g. `.com`, `.org`, country codes like `.us`, `.fr`). ([[MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com)][1])
+  * To the left is the **Second-Level Domain** (SLD) — e.g. in `example.com`, “example” is the SLD. ([[MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com)][1])
+  * Optionally there may be additional parts (subdomains or third-level domains), e.g. `sub.example.com`. ([[MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com)][1])
+* Registering a domain name doesn’t mean you “own” it permanently — you pay for the right to use it for a period of time, and you must renew to keep it. ([[MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com)][1])
+* When you type the domain name in a browser, a process called a **DNS lookup** translates that domain name into the numerical IP address of the server hosting the website. This makes the site reachable. ([[MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com)][1])
+
+Why domain names matter: they make addresses easy to remember, help with branding, avoid the need for users to handle obscure numeric IPs, and provide structure and management to the web via registrars/registries. ([[MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name?utm_source=chatgpt.com)][1])
+
+---
+
+## 🔗 What is a URL
+
+* A **URL** (Uniform Resource Locator) is a full address that points to a **unique resource** on the Internet — like a webpage, an image, a file, etc. ([[MDN Web Docs](https://developer.mozilla.org/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL?utm_source=chatgpt.com)][2])
+* A URL includes multiple components: at minimum a **scheme/protocol** (e.g. `https://`), an **authority** (which often includes a domain name), and optionally a **path**, **parameters**, and **anchor**. ([[MDN Web Docs](https://developer.mozilla.org/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL?utm_source=chatgpt.com)][2])
+* For example: in `https://developer.mozilla.org/en-US/docs/Learn_web_development/`, the scheme is `https`, the domain name (authority) is `developer.mozilla.org`, and `/en-US/docs/Learn_web_development/` is the path to a specific resource. ([[MDN Web Docs](https://developer.mozilla.org/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL?utm_source=chatgpt.com)][2])
+* Browsers use URLs to know exactly which resource to retrieve from the web server. Typing a URL into the address bar or clicking a link directs the browser to that resource. ([[MDN Web Docs](https://developer.mozilla.org/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL?utm_source=chatgpt.com)][2])
+
+---
+
+## ⚠️ Domain Name vs URL — Key Differences
+
+| Concept         | What it is                                                                                                                                                                      | Example role                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **Domain Name** | A human-friendly identifier for a website’s server, used in DNS lookups.                                                                                                        | `mozilla.org`, `cloudflare.com`    |
+| **URL**         | A full web address that tells the browser how to reach a **specific resource** (page, image, file) — includes protocol, domain (or authority), and path (plus optional extras). | `https://cloudflare.com/learning/` |
+
+* A URL **always includes** a domain name (or other authority), but a domain name by itself is not a complete URL. ([[Cloudflare](https://www.cloudflare.com/en-gb/learning/dns/glossary/what-is-a-domain-name/)][3])
+* Think of a domain name as the “street name” or “town name” of a website, while a URL is like the full postal address — house number, street, city, ZIP, etc.
+
+
+
+---
 
