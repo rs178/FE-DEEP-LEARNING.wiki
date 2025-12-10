@@ -195,11 +195,5 @@ Processes | HTML, CSS, layout, paint, composites | JS parsing, JIT compilation, 
 Examples | Blink, WebKit, Gecko | V8, SpiderMonkey, JavaScriptCore
 
 
-<hr>
-<p>If you want, I can also explain:<br>
-✅ How browsers combine these engines internally<br>
-✅ What makes Chrome faster than others<br>
-✅ How React/Vue frameworks interact with these engines<br>
-Just let me know!</p></body></html><!--EndFragment-->
 </body>
 </html>
