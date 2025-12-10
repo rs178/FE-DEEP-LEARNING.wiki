@@ -50,7 +50,7 @@ Because of caching, many DNS lookups don’t go through the full 4-server chain 
 ---
 <html>
 <body>
-# Browser
+<h1>Browser</h1>
 <hr>
 <h1>🧩 Rendering Engines</h1>
 <p><img src="https://browserstack.wpenginepowered.com/wp-content/uploads/2022/12/Architecture-of-Web-Browsers-700x564.png?utm_source=chatgpt.com" alt="Image"></p>
