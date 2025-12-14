@@ -1,6 +1,4 @@
-Perfect — I’ll **continue sequentially with ALL remaining topics**, keeping the **same exhaustive, wiki-ready, inventory-style format**.
 
-I will start with **Next.js**, then proceed topic by topic **until the response limit**, and **stop cleanly with a continuation pointer**.
 
 ---
 
@@ -9,6 +7,97 @@ I will start with **Next.js**, then proceed topic by topic **until the response 
 ## Next.js
 
 ---
+
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+
+  <h1>Next.js – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>57. Rendering Strategies (Legacy & Modern)</h2>
+  <ol>
+    <li><div class="question">Q1: Define SSR (Server-Side Rendering), SSG (Static Site Generation), and CSR (Client-Side Rendering).</div></li>
+    <li><div class="question">Q2: How does "Hydration" work? What happens if the server HTML matches the client virtual DOM vs. if it doesn't?</div></li>
+    <li><div class="question">Q3: What is ISR (Incremental Static Regeneration)? How does the <code>revalidate</code> prop function?</div></li>
+  </ol>
+
+  <h2>58. Routing Systems</h2>
+  <ol>
+    <li><div class="question">Q1: Compare the file-system based routing of the pages directory vs. the app directory.</div></li>
+    <li><div class="question">Q2: How do Dynamic Routes (<code>[id].js</code>) and Catch-all Routes (<code>[...slug].js</code>) function?</div></li>
+    <li><div class="question">Q3: Explain the concept of "Shallow Routing" in Next.js. When would you use it?</div></li>
+  </ol>
+
+  <h2>59. API Routes</h2>
+  <ol>
+    <li><div class="question">Q1: What is a Next.js API Route? Is it a Lambda function?</div></li>
+    <li><div class="question">Q2: How do you handle CORS in a Next.js API route?</div></li>
+    <li><div class="question">Q3: Why should you avoid calling your own API routes from within <code>getServerSideProps</code>?</div></li>
+  </ol>
+
+  <h2>60. Image Optimization</h2>
+  <ol>
+    <li><div class="question">Q1: How does the <code>&lt;Image /&gt;</code> component optimize LCP (Largest Contentful Paint)?</div></li>
+    <li><div class="question">Q2: What is the difference between <code>layout="fill"</code> and <code>width/height</code> props?</div></li>
+    <li><div class="question">Q3: Explain how Next.js generates images on-demand. What is the role of the Image Loader?</div></li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>61. App Router & Server Components (RSC)</h2>
+  <ol>
+    <li><div class="question">Q1: What is a React Server Component (RSC)? How does it differ physically from a standard SSR component?</div></li>
+    <li><div class="question">Q2: Can you import a Server Component into a Client Component? Can you import a Client Component into a Server Component? Why?</div></li>
+    <li><div class="question">Q3: What is the "use client" directive? What specific boundary does it define?</div></li>
+  </ol>
+
+  <h2>62. Data Fetching Patterns</h2>
+  <ol>
+    <li><div class="question">Q1: In App Router, fetch is extended. How does automatic request deduplication work?</div></li>
+    <li><div class="question">Q2: Explain "Streaming" with Suspense in Next.js. How does <code>loading.js</code> work?</div></li>
+    <li><div class="question">Q3: Compare <code>generateStaticParams</code> (App Router) with <code>getStaticPaths</code> (Pages Router).</div></li>
+  </ol>
+
+  <h2>63. Middleware</h2>
+  <ol>
+    <li><div class="question">Q1: Where does Next.js Middleware run (Edge vs Node)? What are the runtime limitations?</div></li>
+    <li><div class="question">Q2: How would you use Middleware for authentication redirects vs. rewriting paths (e.g., A/B testing)?</div></li>
+    <li><div class="question">Q3: Can Middleware modify the response body?</div></li>
+  </ol>
+
+  <h2>64. Server Actions</h2>
+  <ol>
+    <li><div class="question">Q1: What are Server Actions? How do they eliminate the need for manual API endpoints?</div></li>
+    <li><div class="question">Q2: How does Progressive Enhancement work with Server Actions (i.e., using forms without JS)?</div></li>
+    <li><div class="question">Q3: How do you validate data and handle errors inside a Server Action?</div></li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>65. Advanced Caching (App Router)</h2>
+  <ol>
+    <li><div class="question">Q1: Explain the four layers of caching in Next.js: Request Memoization, Data Cache, Full Route Cache, and Router Cache.</div></li>
+    <li><div class="question">Q2: How do you opt-out of caching for a specific data fetch? (<code>cache: 'no-store'</code>).</div></li>
+    <li><div class="question">Q3: What is the impact of <code>cookies()</code> or <code>headers()</code> usage on static rendering? (Dynamic Rendering).</div></li>
+  </ol>
+
+  <h2>66. Architecture & Scaling</h2>
+  <ol>
+    <li><div class="question">Q1: How does Next.js handle "Route Handlers" (App Router) vs. API Routes?</div></li>
+    <li><div class="question">Q2: Explain the complexities of multi-tenant architecture using Middleware and Rewrites (e.g., distinct domains mapping to one Next.js app).</div></li>
+    <li><div class="question">Q3: How do you configure Next.js for a standalone Docker output (<code>output: 'standalone'</code>)? What does it include/exclude?</div></li>
+  </ol>
+
+  <h2>67. Edge Runtime vs. Node.js Runtime</h2>
+  <ol>
+    <li><div class="question">Q1: What APIs are missing in the Edge Runtime compared to standard Node.js?</div></li>
+    <li><div class="question">Q2: Why is database connection pooling difficult in serverless/edge environments? How do you mitigate this?</div></li>
+    <li><div class="question">Q3: What is the "Cold Start" problem, and how does Edge rendering mitigate or exacerbate it?</div></li>
+  </ol>
+
+</body>
+</html>
+
 
 ## Fundamentals (1–25)
 
