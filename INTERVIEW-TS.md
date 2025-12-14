@@ -4,6 +4,213 @@
 
 ## TypeScript
 
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+  <h1>TypeScript – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>26. Basic Static Typing</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: What is the difference between explicit typing and type inference?</div>
+    </li>
+    <li>
+      <div class="question">Q2: Explain the <code>any</code> type. Why is it considered an "escape hatch" and when should it be avoided?</div>
+    </li>
+    <li>
+      <div class="question">Q3: <code>void</code> vs <code>never</code>: When would a function return <code>never</code>?</div>
+    </li>
+  </ol>
+
+  <h2>27. Interfaces vs. Types</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: What are the functional differences between <code>interface</code> and <code>type</code> alias?</div>
+    </li>
+    <li>
+      <div class="question">Q2: Which one supports Declaration Merging? How is that useful for library authors?</div>
+    </li>
+    <li>
+      <div class="question">Q3: Can a type alias represent a primitive union? Can an interface?</div>
+    </li>
+  </ol>
+
+  <h2>28. Enums & Tuples</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: Difference between numeric Enums, string Enums, and const Enums regarding transpiled JS code.</div>
+    </li>
+    <li>
+      <div class="question">Q2: What are the risks of using standard Enums (nominal vs structural typing behavior)?</div>
+    </li>
+    <li>
+      <div class="question">Q3: How do Tuples enforce length and type order in arrays?</div>
+    </li>
+  </ol>
+
+  <h2>29. Generics (Basics)</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: Explain the syntax <code>&lt;T&gt;</code> and how it allows for reusable components.</div>
+    </li>
+    <li>
+      <div class="question">Q2: How do you constrain a Generic? (e.g., <code>T extends { id: string }</code>).</div>
+    </li>
+    <li>
+      <div class="question">Q3: What is a default generic type parameter?</div>
+    </li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>30. Union & Intersection Types</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: Explain structural typing. If type A has properties {x, y} and type B has {y, z}, what properties must an object have to satisfy <code>A | B</code>?</div>
+    </li>
+    <li>
+      <div class="question">Q2: Conversely, what properties are required for <code>A & B</code>?</div>
+    </li>
+    <li>
+      <div class="question">Q3: How do you use Discriminated Unions (Tagged Unions) to handle state logic (e.g., Redux actions)?</div>
+    </li>
+  </ol>
+
+  <h2>31. Type Guards & Narrowing</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: Explain usage of <code>typeof</code>, <code>instanceof</code>, and <code>in</code> for narrowing types.</div>
+    </li>
+    <li>
+      <div class="question">Q2: Create a User-Defined Type Guard (<code>isFish(pet): pet is Fish</code>). How does the return type affect the flow?</div>
+    </li>
+    <li>
+      <div class="question">Q3: What is an Assertion Function (<code>asserts condition</code>)?</div>
+    </li>
+  </ol>
+
+  <h2>32. Utility Types</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: Explain how <code>Partial&lt;T&gt;</code>, <code>Required&lt;T&gt;</code>, and <code>Readonly&lt;T&gt;</code> modify an interface.</div>
+    </li>
+    <li>
+      <div class="question">Q2: How do <code>Pick&lt;T, K&gt;</code> and <code>Omit&lt;T, K&gt;</code> differ?</div>
+    </li>
+    <li>
+      <div class="question">Q3: Use <code>Record&lt;K, T&gt;</code> to model a dictionary.</div>
+    </li>
+  </ol>
+
+  <h2>33. Type Assertions vs. Declarations</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: Difference between <code>const x: Type = ...</code> and <code>const x = ... as Type</code>. Which is safer?</div>
+    </li>
+    <li>
+      <div class="question">Q2: What is the "Double Assertion" pattern (<code>as unknown as T</code>) and why is it dangerous?</div>
+    </li>
+    <li>
+      <div class="question">Q3: Explain the <code>!</code> non-null assertion operator.</div>
+    </li>
+  </ol>
+
+  <h2>34. Configuration (tsconfig)</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: What does <code>strict: true</code> actually enable? (List at least 3 sub-flags).</div>
+    </li>
+    <li>
+      <div class="question">Q2: Explain <code>noImplicitAny</code> and <code>strictNullChecks</code>.</div>
+    </li>
+    <li>
+      <div class="question">Q3: What is the difference between <code>esModuleInterop</code> and <code>allowSyntheticDefaultImports</code>?</div>
+    </li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>35. Advanced Generics & Inference</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: Explain the <code>infer</code> keyword in conditional types. How do you use it to extract the return type of a function?</div>
+    </li>
+    <li>
+      <div class="question">Q2: Explain Distributive Conditional Types. What happens when you pass a Union to a generic conditional type?</div>
+    </li>
+    <li>
+      <div class="question">Q3: How does generic variance (Covariance vs Contravariance) apply to function arguments vs return types?</div>
+    </li>
+  </ol>
+
+  <h2>36. Mapped Types & Template Literals</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: Construct a type that takes an object and adds an on listener for every key (e.g., key → onKeyChange).</div>
+    </li>
+    <li>
+      <div class="question">Q2: How do you use <code>keyof</code> and lookup types (<code>T[K]</code>) to create type-safe accessors?</div>
+    </li>
+    <li>
+      <div class="question">Q3: How do you remove a modifier (like readonly or optional ?) in a Mapped Type? (<code>-?</code> syntax).</div>
+    </li>
+  </ol>
+
+  <h2>37. The <code>satisfies</code> Operator</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: How does the <code>satisfies</code> operator differ from a standard type annotation?</div>
+    </li>
+    <li>
+      <div class="question">Q2: Provide a use case where <code>satisfies</code> preserves the literal type of a value while still validating against an interface.</div>
+    </li>
+    <li>
+      <div class="question">Q3: How does this help with config objects?</div>
+    </li>
+  </ol>
+
+  <h2>38. Branding (Opaque Types)</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: TypeScript is structural. How do you simulate "Nominal Typing" (e.g., distinguishing between USD and EUR numbers)?</div>
+    </li>
+    <li>
+      <div class="question">Q2: Implement a "Branded Primitive" pattern.</div>
+    </li>
+    <li>
+      <div class="question">Q3: What are the runtime implications of branding? (Hint: None, strictly compile-time).</div>
+    </li>
+  </ol>
+
+  <h2>39. Performance & Compilation</h2>
+  <ol>
+    <li>
+      <div class="question">Q1: What TypeScript features have the highest performance cost during compilation (Project References, complex unions)?</div>
+    </li>
+    <li>
+      <div class="question">Q2: Explain "Type Instantiation Recursion Limit". How do you debug a "Type is too complex" error?</div>
+    </li>
+    <li>
+      <div class="question">Q3: How do Project References (<code>composite: true</code>) optimize build times in monorepos?</div>
+    </li>
+  </ol>
+
+  <h2>40. Ambient Declarations & <code>.d.ts</code></h2>
+  <ol>
+    <li>
+      <div class="question">Q1: What is the difference between <code>declare module</code> and <code>declare namespace</code>?</div>
+    </li>
+    <li>
+      <div class="question">Q2: How do you augment a global library type (e.g., adding a property to <code>Window</code> or <code>Express.Request</code>)?</div>
+    </li>
+    <li>
+      <div class="question">Q3: What happens if you import a non-TS file? How do you fix it with a wildcard module declaration?</div>
+    </li>
+  </ol>
+
+</body>
+</html>
+
 ### Fundamentals (Baseline Expectations)
 
 1. **TypeScript vs JavaScript**
