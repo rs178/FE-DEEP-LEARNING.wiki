@@ -3,6 +3,74 @@ Continuing with the next topic as requested:
 ---
 
 # 🔒 Security (Frontend)
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+
+  <h1>Security – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>104. Cross-Site Scripting (XSS)</h2>
+  <ol>
+    <li><div class="question">Q1: What is Stored XSS vs Reflected XSS? Which is generally considered more dangerous?</div></li>
+    <li><div class="question">Q2: How do modern frameworks like React and Vue prevent the most common forms of XSS attacks by default?</div></li>
+    <li><div class="question">Q3: What is "DOM-based XSS"?</div></li>
+  </ol>
+
+  <h2>105. Cross-Site Request Forgery (CSRF)</h2>
+  <ol>
+    <li><div class="question">Q1: Explain the vulnerability of CSRF. What is the browser assumption it relies upon?</div></li>
+    <li><div class="question">Q2: How do synchronizer tokens (CSRF tokens) prevent this attack?</div></li>
+    <li><div class="question">Q3: How does the SameSite cookie attribute work to mitigate CSRF? (Strict vs Lax).</div></li>
+  </ol>
+
+  <h2>106. Content Security Policy (CSP)</h2>
+  <ol>
+    <li><div class="question">Q1: What is CSP? Give an example of a strict policy that disallows inline scripts.</div></li>
+    <li><div class="question">Q2: Difference between default-src, script-src, and style-src directives.</div></li>
+    <li><div class="question">Q3: What is "Report-Only" mode for CSP? When is it used?</div></li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>107. Authentication & Authorization</h2>
+  <ol>
+    <li><div class="question">Q1: Difference between Authentication (who you are) and Authorization (what you can do).</div></li>
+    <li><div class="question">Q2: Explain the general flow of OAuth 2.0 (Authorization Code Grant).</div></li>
+    <li><div class="question">Q3: How should sensitive tokens (JWTs) be stored on the frontend (Local Storage vs HttpOnly Cookies)? Discuss tradeoffs.</div></li>
+  </ol>
+
+  <h2>108. JSON Web Tokens (JWT)</h2>
+  <ol>
+    <li><div class="question">Q1: What are the three parts of a JWT? (Header, Payload, Signature).</div></li>
+    <li><div class="question">Q2: Why are JWTs not suitable for storing sensitive data? (They are signed, not encrypted).</div></li>
+    <li><div class="question">Q3: What is key rotation? Why is it important for the signature key?</div></li>
+  </ol>
+
+  <h2>109. Mixed Content & TLS</h2>
+  <ol>
+    <li><div class="question">Q1: What is a Mixed Content warning? (Serving assets over HTTP on an HTTPS page).</div></li>
+    <li><div class="question">Q2: Why is Transport Layer Security (TLS/SSL) critical for frontend security?</div></li>
+    <li><div class="question">Q3: What is HSTS (HTTP Strict Transport Security)?</div></li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>110. Frontend Attack Surfaces</h2>
+  <ol>
+    <li><div class="question">Q1: How can third-party scripts (e.g., analytics, ads) introduce security risks? (Subresource Integrity).</div></li>
+    <li><div class="question">Q2: Explain "Clickjacking". How does X-Frame-Options mitigate it?</div></li>
+    <li><div class="question">Q3: What is "Rate Limiting" and where should it be enforced (Frontend vs Backend)?</div></li>
+  </ol>
+
+  <h2>111. Secure Coding Practices</h2>
+  <ol>
+    <li><div class="question">Q1: When using dangerouslySetInnerHTML in React, what security risks are you introducing, and how must you clean the HTML?</div></li>
+    <li><div class="question">Q2: How does input validation differ between the frontend and the backend? Why is frontend validation never enough?</div></li>
+    <li><div class="question">Q3: What is Timing Attack and how can it manifest in client-side code (e.g., password comparisons)?</div></li>
+  </ol>
+
+</body>
+</html>
 
 ## Fundamentals (1–30)
 
