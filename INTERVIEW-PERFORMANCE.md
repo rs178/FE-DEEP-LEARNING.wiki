@@ -7,6 +7,79 @@ Continuing **in strict order**, same **exhaustive, staff-level, wiki-ready forma
 ## Performance & Core Web Vitals
 
 ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance & Core Web Vitals Study Guide</title>
+
+</head>
+<body>
+
+  <h1>Performance & Core Web Vitals – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>88. Core Web Vitals (CWV)</h2>
+  <ol>
+    <li><div class="question">Q1: Define LCP (Largest Contentful Paint). What is a "good" score?</div></li>
+    <li><div class="question">Q2: Define CLS (Cumulative Layout Shift). What causes it?</div></li>
+    <li><div class="question">Q3: Define INP (Interaction to Next Paint) - formerly FID. What does it measure?</div></li>
+  </ol>
+
+  <h2>89. Measuring Performance</h2>
+  <ol>
+    <li><div class="question">Q1: What is the Lighthouse score?</div></li>
+    <li><div class="question">Q2: How do you open the "Performance" tab in DevTools and record a profile?</div></li>
+    <li><div class="question">Q3: Difference between Lab Data (Lighthouse) and Field Data (RUM - Real User Monitoring).</div></li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>90. Resource Hinting</h2>
+  <ol>
+    <li><div class="question">Q1: Explain <code>preload</code>, <code>prefetch</code>, <code>preconnect</code>, and <code>dns-prefetch</code>.</div></li>
+    <li><div class="question">Q2: When should you use preload for fonts?</div></li>
+    <li><div class="question">Q3: What is Lazy Loading? How do you apply it to images and components?</div></li>
+  </ol>
+
+  <h2>91. Bundle Optimization</h2>
+  <ol>
+    <li><div class="question">Q1: What is Code Splitting? How does <code>import()</code> enable it?</div></li>
+    <li><div class="question">Q2: What is "Tree Shaking"? What coding patterns prevent tree shaking (side effects)?</div></li>
+    <li><div class="question">Q3: How do you analyze a bundle size? (Webpack Bundle Analyzer).</div></li>
+  </ol>
+
+  <h2>92. Critical Rendering Path</h2>
+  <ol>
+    <li><div class="question">Q1: What is "Render Blocking" CSS/JS?</div></li>
+    <li><div class="question">Q2: How does inlining Critical CSS improve FCP (First Contentful Paint)?</div></li>
+    <li><div class="question">Q3: Explain the <code>defer</code> vs <code>async</code> attributes on script tags.</div></li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>93. Advanced Runtime Performance</h2>
+  <ol>
+    <li><div class="question">Q1: Explain "Long Tasks" (over 50ms). How do they affect the main thread?</div></li>
+    <li><div class="question">Q2: How do you use the <code>scheduler.postTask</code> API or <code>requestIdleCallback</code> to defer non-critical work?</div></li>
+    <li><div class="question">Q3: What is Layout Thrashing (Synchronous Layout)? Give a code example that causes it (read-write-read-write loop).</div></li>
+  </ol>
+
+  <h2>94. Networking & Protocols</h2>
+  <ol>
+    <li><div class="question">Q1: How does HTTP/2 Multiplexing improve performance over HTTP/1.1?</div></li>
+    <li><div class="question">Q2: What is HTTP/3 (QUIC)? How does it solve TCP Head-of-Line blocking?</div></li>
+    <li><div class="question">Q3: Explain Browser Caching headers (<code>Cache-Control</code>, <code>ETag</code>, <code>Last-Modified</code>). What is <code>stale-while-revalidate</code>?</div></li>
+  </ol>
+
+  <h2>95. Image & Media Strategy</h2>
+  <ol>
+    <li><div class="question">Q1: Explain Next-Gen formats (WebP, AVIF).</div></li>
+    <li><div class="question">Q2: What is "Adaptive Bitrate Streaming" for video?</div></li>
+    <li><div class="question">Q3: How do <code>srcset</code> and <code>sizes</code> attributes work for responsive images?</div></li>
+  </ol>
+
+</body>
+</html>
 
 ## Fundamentals (1–30)
 
