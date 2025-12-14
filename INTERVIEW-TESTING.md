@@ -7,6 +7,74 @@ Continuing **exactly in order**, same **exhaustive, wiki-ready, inventory style*
 ## Testing & Quality
 
 ---
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+
+  <h1>Testing & Quality – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>80. Testing Pyramid</h2>
+  <ol>
+    <li><div class="question">Q1: Define Unit, Integration, and End-to-End (E2E) tests. What is the tradeoff between cost/speed and confidence?</div></li>
+    <li><div class="question">Q2: What is an "Assertion"?</div></li>
+    <li><div class="question">Q3: Why should tests be independent and deterministic?</div></li>
+  </ol>
+
+  <h2>81. Jest / Vitest Basics</h2>
+  <ol>
+    <li><div class="question">Q1: Explain <code>describe</code>, <code>it</code>, <code>beforeEach</code>, <code>afterAll</code>.</div></li>
+    <li><div class="question">Q2: How do you mock a function? (<code>jest.fn()</code>).</div></li>
+    <li><div class="question">Q3: What is Snapshot Testing? When is it useful and when is it dangerous?</div></li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>82. React Testing Library (RTL)</h2>
+  <ol>
+    <li><div class="question">Q1: Why does RTL encourage testing by "accessible roles" (e.g., <code>getByRole</code>) rather than implementation details (e.g., class names)?</div></li>
+    <li><div class="question">Q2: Difference between <code>getBy...</code>, <code>queryBy...</code>, and <code>findBy...</code> queries.</div></li>
+    <li><div class="question">Q3: How do you test a user interaction (click/type)? (<code>user-event</code> vs <code>fireEvent</code>).</div></li>
+  </ol>
+
+  <h2>83. Mocking Strategies</h2>
+  <ol>
+    <li><div class="question">Q1: How do you mock a module that is imported by the component you are testing?</div></li>
+    <li><div class="question">Q2: What is MSW (Mock Service Worker)? How does it differ from mocking fetch globally?</div></li>
+    <li><div class="question">Q3: How do you handle date/time in tests to avoid flakiness?</div></li>
+  </ol>
+
+  <h2>84. TDD (Test Driven Development)</h2>
+  <ol>
+    <li><div class="question">Q1: Explain the "Red-Green-Refactor" cycle.</div></li>
+    <li><div class="question">Q2: What are the benefits of writing the test before the code?</div></li>
+    <li><div class="question">Q3: What is "Code Coverage"? Is 100% coverage a good goal? Why or why not?</div></li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>85. E2E Testing (Playwright/Cypress)</h2>
+  <ol>
+    <li><div class="question">Q1: How does Cypress/Playwright handle "flakiness" due to network latency or animations? (Automatic waiting).</div></li>
+    <li><div class="question">Q2: Should you mock the backend in E2E tests or run against a real staging environment? Discuss tradeoffs.</div></li>
+    <li><div class="question">Q3: How do you handle authentication in E2E tests without logging in through the UI every time?</div></li>
+  </ol>
+
+  <h2>86. Visual Regression Testing</h2>
+  <ol>
+    <li><div class="question">Q1: What is Visual Regression Testing (e.g., Percy, Chromatic)?</div></li>
+    <li><div class="question">Q2: How do you handle dynamic content (dates, random IDs) in visual tests?</div></li>
+    <li><div class="question">Q3: What is the difference between pixel-match testing and DOM-snapshot testing?</div></li>
+  </ol>
+
+  <h2>87. Static Analysis & Quality Gates</h2>
+  <ol>
+    <li><div class="question">Q1: Difference between ESLint (code quality) and Prettier (formatting).</div></li>
+    <li><div class="question">Q2: How do you enforce quality gates in a CI/CD pipeline? (Husky hooks, blocking merges).</div></li>
+    <li><div class="question">Q3: What is "Mutation Testing"?</div></li>
+  </ol>
+
+</body>
+</html>
 
 ## Fundamentals (1–30)
 
