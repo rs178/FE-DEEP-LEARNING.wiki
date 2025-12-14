@@ -7,6 +7,107 @@ Continuing **exactly where we stopped**, same **exhaustive, wiki-ready, inventor
 ## HTML & CSS
 
 ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML & CSS Study Guide</title>
+ 
+</head>
+<body>
+
+  <h1>HTML & CSS – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>68. Semantic HTML</h2>
+  <ol>
+    <li><div class="question">Q1: Why use <code>&lt;button&gt;</code> over <code>&lt;div onClick&gt;</code>? (Keyboard focus, screen readers, implicit behaviors).</div></li>
+    <li><div class="question">Q2: Difference between <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;aside&gt;</code>.</div></li>
+    <li><div class="question">Q3: How do headings (h1-h6) create the document outline? Why is skipping levels bad?</div></li>
+  </ol>
+
+  <h2>69. The Box Model</h2>
+  <ol>
+    <li><div class="question">Q1: Explain <code>box-sizing: border-box</code> vs <code>content-box</code>. Which is preferred for layouts and why?</div></li>
+    <li><div class="question">Q2: How does Margin Collapse work? When does it happen (siblings vs parent/child)?</div></li>
+    <li><div class="question">Q3: What is the difference between <code>display: none</code>, <code>visibility: hidden</code>, and <code>opacity: 0</code> regarding the render tree and accessibility?</div></li>
+  </ol>
+
+  <h2>70. Selectors & Specificity</h2>
+  <ol>
+    <li><div class="question">Q1: Calculate the specificity of <code>#nav .list &gt; li a:hover</code> vs <code>body #nav li a</code>.</div></li>
+    <li><div class="question">Q2: What is the universal selector <code>*</code>? Does it affect performance?</div></li>
+    <li><div class="question">Q3: Explain the descendant combinator (space) vs child combinator (<code>&gt;</code>).</div></li>
+  </ol>
+
+  <h2>71. Position & Layout</h2>
+  <ol>
+    <li><div class="question">Q1: Explain <code>position: sticky</code>. What constraints typically break it (e.g., overflow on parent)?</div></li>
+    <li><div class="question">Q2: How does <code>position: absolute</code> determine its containing block?</div></li>
+    <li><div class="question">Q3: What is a Float? Why do we need "clearfix"?</div></li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>72. Flexbox & Grid</h2>
+  <ol>
+    <li><div class="question">Q1: Difference between <code>justify-content</code> and <code>align-items</code>.</div></li>
+    <li><div class="question">Q2: In CSS Grid, what is <code>minmax()</code>? How do you create a responsive grid without media queries (<code>auto-fill</code> / <code>auto-fit</code>)?</div></li>
+    <li><div class="question">Q3: What is <code>flex-grow</code>, <code>flex-shrink</code>, and <code>flex-basis</code>? What does <code>flex: 1</code> expand to?</div></li>
+  </ol>
+
+  <h2>73. Responsive Design</h2>
+  <ol>
+    <li><div class="question">Q1: Difference between <code>em</code>, <code>rem</code>, <code>vh</code>, <code>vw</code>, and %. When to use <code>rem</code> vs <code>em</code>?</div></li>
+    <li><div class="question">Q2: What is the <code>&lt;meta name="viewport"&gt;</code> tag? Why is it critical for mobile?</div></li>
+    <li><div class="question">Q3: How do Media Queries work? What is "Mobile-First" syntax?</div></li>
+  </ol>
+
+  <h2>74. Stacking Contexts (Z-Index)</h2>
+  <ol>
+    <li><div class="question">Q1: Why does <code>z-index: 9999</code> not always work?</div></li>
+    <li><div class="question">Q2: List three properties that create a new Stacking Context (besides z-index + position). (e.g., opacity, transform, filter).</div></li>
+    <li><div class="question">Q3: How do stacking contexts affect the rendering order of children vs. elements outside the context?</div></li>
+  </ol>
+
+  <h2>75. Web Accessibility (a11y)</h2>
+  <ol>
+    <li><div class="question">Q1: What is the Accessibility Tree?</div></li>
+    <li><div class="question">Q2: Explain <code>aria-label</code> vs <code>aria-labelledby</code> vs <code>aria-describedby</code>.</div></li>
+    <li><div class="question">Q3: How do you hide content visually but keep it available for screen readers? (The <code>.sr-only</code> pattern).</div></li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>76. The Rendering Pipeline</h2>
+  <ol>
+    <li><div class="question">Q1: Explain the stages: Parse HTML/CSS → DOM/CSSOM → Render Tree → Layout → Paint → Composite.</div></li>
+    <li><div class="question">Q2: What triggers a "Reflow" (Layout) vs a "Repaint"? Give examples of properties that trigger each.</div></li>
+    <li><div class="question">Q3: Why is <code>transform</code> and <code>opacity</code> efficient for animations? (Compositor-only properties).</div></li>
+  </ol>
+
+  <h2>77. Modern CSS Features</h2>
+  <ol>
+    <li><div class="question">Q1: Explain CSS Variables (Custom Properties). How do they differ from SASS variables regarding scope and runtime?</div></li>
+    <li><div class="question">Q2: What is <code>contain: content</code> or <code>contain: strict</code>? How does it help performance?</div></li>
+    <li><div class="question">Q3: What is the <code>:has()</code> selector (Parent Selector)? Give a practical use case.</div></li>
+  </ol>
+
+  <h2>78. CSS Architecture</h2>
+  <ol>
+    <li><div class="question">Q1: Compare BEM (Block Element Modifier), CSS Modules, and CSS-in-JS (Styled Components).</div></li>
+    <li><div class="question">Q2: What are the runtime performance costs of CSS-in-JS (generating classes vs static extraction)?</div></li>
+    <li><div class="question">Q3: How do you handle "Flash of Unstyled Content" (FOUC)?</div></li>
+  </ol>
+
+  <h2>79. Advanced Layout</h2>
+  <ol>
+    <li><div class="question">Q1: Explain CSS Subgrid. How does it differ from nested grids?</div></li>
+    <li><div class="question">Q2: What is the CSS <code>clamp()</code> function? Usage for fluid typography?</div></li>
+    <li><div class="question">Q3: Explain Container Queries (<code>@container</code>). How does this shift thinking from viewport-based to component-based design?</div></li>
+  </ol>
+
+</body>
+</html>
 
 ## Fundamentals (1–30)
 
