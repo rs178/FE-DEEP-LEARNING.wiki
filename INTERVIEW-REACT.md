@@ -6,6 +6,131 @@ I will follow your **strict format**, prioritize **breadth**, and keep **questio
 
 # 📘 React Interview Preparation (Senior / Staff Level)
 
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+
+  <h1>React – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>41. JSX & Virtual DOM</h2>
+  <ol>
+    <li><div class="question">Q1: What is JSX strictly? (What does it compile to in React 17+ vs older versions?)</div></li>
+    <li><div class="question">Q2: Explain the Virtual DOM. Is it a copy of the DOM? How does it minimize reflows?</div></li>
+    <li><div class="question">Q3: Why can't you return adjacent JSX elements without a wrapping Parent or Fragment?</div></li>
+  </ol>
+
+  <h2>42. Components, Props, & State</h2>
+  <ol>
+    <li><div class="question">Q1: Difference between Controlled and Uncontrolled components.</div></li>
+    <li><div class="question">Q2: Why must state be treated as immutable? What happens if you mutate <code>state.value</code> directly?</div></li>
+    <li><div class="question">Q3: Explain the "One-Way Data Flow" architecture.</div></li>
+  </ol>
+
+  <h2>43. The Component Lifecycle (Functional)</h2>
+  <ol>
+    <li><div class="question">Q1: Map the class lifecycle methods (<code>componentDidMount</code>, <code>componentDidUpdate</code>, <code>componentWillUnmount</code>) to the <code>useEffect</code> hook.</div></li>
+    <li><div class="question">Q2: What does the dependency array in <code>useEffect</code> actually control? What happens if you omit it vs leaving it empty?</div></li>
+    <li><div class="question">Q3: What is the cleanup function in <code>useEffect</code> used for? When does it run?</div></li>
+  </ol>
+
+  <h2>44. Lists & Keys</h2>
+  <ol>
+    <li><div class="question">Q1: Why is the <code>key</code> prop strictly necessary for lists?</div></li>
+    <li><div class="question">Q2: Why is using index as a key considered an anti-pattern? What bug does it cause during reordering?</div></li>
+    <li><div class="question">Q3: Do keys need to be globally unique or sibling-unique?</div></li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>45. Hooks Mechanics</h2>
+  <ol>
+    <li><div class="question">Q1: Explain the "Rules of Hooks". Why can't hooks be called inside loops or conditions?</div></li>
+    <li><div class="question">Q2: How does React associate a specific <code>useState</code> call with a specific component instance across renders? (Linked list concept).</div></li>
+    <li><div class="question">Q3: Difference between <code>useRef</code> and <code>useState</code>. Does changing a ref trigger a re-render?</div></li>
+  </ol>
+
+  <h2>46. Context API</h2>
+  <ol>
+    <li><div class="question">Q1: What problem does Context solve (Prop Drilling)?</div></li>
+    <li><div class="question">Q2: If a Context Provider value changes, do all consumers re-render? How do you optimize this?</div></li>
+    <li><div class="question">Q3: Compare Context + <code>useReducer</code> vs. Redux. When does Context break down?</div></li>
+  </ol>
+
+  <h2>47. Portals & Error Boundaries</h2>
+  <ol>
+    <li><div class="question">Q1: What is a React Portal? How does event bubbling work through a Portal?</div></li>
+    <li><div class="question">Q2: Can you implement an Error Boundary with a Function Component? (Why/Why not?)</div></li>
+    <li><div class="question">Q3: What types of errors does an Error Boundary catch vs. not catch (e.g., async, event handlers)?</div></li>
+  </ol>
+
+  <h2>48. Higher-Order Components (HOCs) & Render Props</h2>
+  <ol>
+    <li><div class="question">Q1: What is an HOC? How does it relate to composition?</div></li>
+    <li><div class="question">Q2: What is the "Render Prop" pattern? Give an example (e.g., library usage like Formik or Downshift).</div></li>
+    <li><div class="question">Q3: Why have Hooks largely replaced HOCs and Render Props?</div></li>
+  </ol>
+
+  <h2>49. Event Handling</h2>
+  <ol>
+    <li><div class="question">Q1: What is the "Synthetic Event" system? Why does React use it?</div></li>
+    <li><div class="question">Q2: Explain Event Delegation in React 17/18. Where are the listeners actually attached?</div></li>
+    <li><div class="question">Q3: How does <code>e.stopPropagation()</code> behave in React compared to native DOM events?</div></li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>50. Rendering & Reconciliation (Deep Dive)</h2>
+  <ol>
+    <li><div class="question">Q1: Explain the Diffing Algorithm. What heuristics does React use to make it O(n)?</div></li>
+    <li><div class="question">Q2: What determines a "Component Type" change vs a "Prop" change? What happens to the state in each case?</div></li>
+    <li><div class="question">Q3: Explain the Fiber Architecture. What is a "unit of work"? How does it enable pausing/resuming rendering?</div></li>
+  </ol>
+
+  <h2>51. Performance Optimization</h2>
+  <ol>
+    <li><div class="question">Q1: When should you strictly not use <code>useMemo</code> or <code>useCallback</code>? (Cost of memoization).</div></li>
+    <li><div class="question">Q2: How does <code>React.memo</code> work? How do you handle object props (referential stability) passing into a memoized component?</div></li>
+    <li><div class="question">Q3: Explain "Windowing" or "Virtualization" in the context of React lists.</div></li>
+  </ol>
+
+  <h2>52. React 18+ & Concurrency</h2>
+  <ol>
+    <li><div class="question">Q1: What is Concurrent React? It's not a feature, but a mechanism. Explain.</div></li>
+    <li><div class="question">Q2: Difference between <code>useTransition</code> and <code>useDeferredValue</code>. When do you use which?</div></li>
+    <li><div class="question">Q3: How does Automatic Batching work in React 18? (Promises, timeouts).</div></li>
+  </ol>
+
+  <h2>53. Suspense & Streaming</h2>
+  <ol>
+    <li><div class="question">Q1: Conceptualize React Suspense. How does a component "suspend" (throwing a Promise)?</div></li>
+    <li><div class="question">Q2: How does Suspense enable "Render-as-you-fetch" vs "Fetch-on-render"?</div></li>
+    <li><div class="question">Q3: What are the SEO implications of client-side Suspense vs Server Streaming?</div></li>
+  </ol>
+
+  <h2>54. Custom Hooks & Logic Extraction</h2>
+  <ol>
+    <li><div class="question">Q1: Design a <code>useFetch</code> hook that handles loading, error, data, and cancellation (AbortController).</div></li>
+    <li><div class="question">Q2: Design a <code>usePrevious</code> hook to track the previous value of a state.</div></li>
+    <li><div class="question">Q3: Design a <code>useClickOutside</code> hook. How do you handle removing the listener?</div></li>
+  </ol>
+
+  <h2>55. Architectural Patterns</h2>
+  <ol>
+    <li><div class="question">Q1: Compound Component Pattern (e.g., <code>&lt;Select&gt;&lt;Option /&gt;&lt;/Select&gt;</code>). How do they share state implicitly?</div></li>
+    <li><div class="question">Q2: Controlled Props Pattern (allowing users to override internal state).</div></li>
+    <li><div class="question">Q3: State Reducer Pattern (Inversion of Control for state logic).</div></li>
+  </ol>
+
+  <h2>56. Ref Management</h2>
+  <ol>
+    <li><div class="question">Q1: Explain <code>forwardRef</code>. Why is it needed?</div></li>
+    <li><div class="question">Q2: What is <code>useImperativeHandle</code>? When is it acceptable to expose parent-accessible methods?</div></li>
+    <li><div class="question">Q3: callback ref vs <code>useRef</code>. When do you need a callback ref?</div></li>
+  </ol>
+
+</body>
+</html>
+
 ## React
 
 ---
