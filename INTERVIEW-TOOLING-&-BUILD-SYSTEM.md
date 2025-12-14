@@ -4,6 +4,82 @@ Continuing with the next topic:
 
 # 🛠 Tooling & Build Systems
 
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+
+  <h1>Tooling & Build Systems – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>112. Bundlers (Webpack/Vite)</h2>
+  <ol>
+    <li><div class="question">Q1: What is the primary role of a Module Bundler?</div></li>
+    <li><div class="question">Q2: Explain the difference between an asset (image, CSS) and a module (JS file) in a bundler context.</div></li>
+    <li><div class="question">Q3: How does Vite leverage native ES Modules (ESM) to provide fast development server startup?</div></li>
+  </ol>
+
+  <h2>113. Transpilation & Polyfills</h2>
+  <ol>
+    <li><div class="question">Q1: Why is Babel or SWC needed for modern JavaScript development?</div></li>
+    <li><div class="question">Q2: Difference between Transpilation and Polyfilling. Give an example of each.</div></li>
+    <li><div class="question">Q3: How do you configure a bundler to only include polyfills for target browsers?</div></li>
+  </ol>
+
+  <h2>114. Package Management</h2>
+  <ol>
+    <li><div class="question">Q1: Compare npm, yarn, and pnpm regarding dependency structure and disk usage.</div></li>
+    <li><div class="question">Q2: What is a "Lockfile" (e.g., package-lock.json)? Why is it crucial?</div></li>
+    <li><div class="question">Q3: Explain dependency hell. How do npm audit or security scanners help?</div></li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>115. Webpack Internals</h2>
+  <ol>
+    <li><div class="question">Q1: Explain the relationship between Entry, Output, Loaders, and Plugins in Webpack.</div></li>
+    <li><div class="question">Q2: How do you configure a Webpack Loader to process assets (e.g., loading an SVG as a React component)?</div></li>
+    <li><div class="question">Q3: How does Webpack handle CSS processing (loaders, minification, extraction)?</div></li>
+  </ol>
+
+  <h2>116. Code Splitting & Chunking</h2>
+  <ol>
+    <li><div class="question">Q1: What is "Vendor Chunking"? How does it leverage browser caching?</div></li>
+    <li><div class="question">Q2: Explain the concept of the "Manifest" or "Runtime" chunk in bundlers.</div></li>
+    <li><div class="question">Q3: How do you achieve dynamic imports (code splitting) based on application routes?</div></li>
+  </ol>
+
+  <h2>117. CI/CD Pipelines (Frontend Focus)</h2>
+  <ol>
+    <li><div class="question">Q1: What is Continuous Integration (CI)? (e.g., running tests, linting, code analysis).</div></li>
+    <li><div class="question">Q2: What is Continuous Deployment (CD)? (e.g., deploying to production).</div></li>
+    <li><div class="question">Q3: Explain the concept of "Artifacts" in a build pipeline.</div></li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>118. Advanced Tooling Performance</h2>
+  <ol>
+    <li><div class="question">Q1: Compare the speed difference between Rust-based bundlers/transpilers (SWC, Esbuild) and Babel/Webpack.</div></li>
+    <li><div class="question">Q2: What is the critical path in your build process? How would you identify bottlenecks?</div></li>
+    <li><div class="question">Q3: How does source map generation impact build time?</div></li>
+  </ol>
+
+  <h2>119. Docker & Containerization</h2>
+  <ol>
+    <li><div class="question">Q1: Why containerize a static frontend application? (Consistent environment).</div></li>
+    <li><div class="question">Q2: What is a "Multi-stage Docker Build"? How does it reduce image size for production?</div></li>
+    <li><div class="question">Q3: How do you handle environment variables (secrets) in a Dockerized build pipeline?</div></li>
+  </ol>
+
+  <h2>120. Module Resolution</h2>
+  <ol>
+    <li><div class="question">Q1: How does Node.js resolve modules (the search path algorithm)?</div></li>
+    <li><div class="question">Q2: Explain "Path Aliases" (e.g., @/components). How do you configure both TypeScript and the bundler for this?</div></li>
+    <li><div class="question">Q3: What is the purpose of the exports field in package.json?</div></li>
+  </ol>
+
+</body>
+</html>
+
 ## Fundamentals (1–30)
 
 1. **Module Bundlers**
