@@ -4,6 +4,61 @@ Continuing with the next topic:
 
 # 📊 Monitoring & Observability
 
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+
+  <h1>Monitoring & Observability – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>121. Observability vs. Monitoring</h2>
+  <ol>
+    <li><div class="question">Q1: Define Monitoring (knowing if the system is working) vs. Observability (knowing why the system is working/failing).</div></li>
+    <li><div class="question">Q2: What are the three pillars of Observability?</div></li>
+    <li><div class="question">Q3: What is a "Synthetic Monitor"? (e.g., running Lighthouse hourly).</div></li>
+  </ol>
+
+  <h2>122. Error Tracking</h2>
+  <ol>
+    <li><div class="question">Q1: What is Sentry or DataDog RUM used for?</div></li>
+    <li><div class="question">Q2: How do you capture and interpret the browser Stack Trace?</div></li>
+    <li><div class="question">Q3: Why is capturing user metadata (session ID, user ID) crucial for debugging production errors?</div></li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>123. Logging Strategies</h2>
+  <ol>
+    <li><div class="question">Q1: What is Structured Logging (JSON format)? Why is it better than plain text?</div></li>
+    <li><div class="question">Q2: How do you handle log volume (sampling, filtering) in a high-traffic application?</div></li>
+    <li><div class="question">Q3: What is context propagation in logging? (Carrying a unique trace ID through calls).</div></li>
+  </ol>
+
+  <h2>124. RUM vs Synthetic Monitoring</h2>
+  <ol>
+    <li><div class="question">Q1: Differentiate between Real User Monitoring (RUM) and Synthetic Monitoring.</div></li>
+    <li><div class="question">Q2: RUM data often shows performance degradation on low-end devices. How can you use Synthetic checks to establish a performance baseline?</div></li>
+    <li><div class="question">Q3: What are the privacy concerns with RUM?</div></li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>125. Distributed Tracing</h2>
+  <ol>
+    <li><div class="question">Q1: What is Distributed Tracing (e.g., OpenTelemetry)?</div></li>
+    <li><div class="question">Q2: How does a "Span" and a "Trace" relate?</div></li>
+    <li><div class="question">Q3: How can frontend trace IDs be linked to backend trace IDs?</div></li>
+  </ol>
+
+  <h2>126. Performance Audits</h2>
+  <ol>
+    <li><div class="question">Q1: How do you set SLOs (Service Level Objectives) for frontend performance (e.g., 90th percentile LCP &lt; 2.5s)?</div></li>
+    <li><div class="question">Q2: Explain how to use performance heatmaps to identify geographical or device-specific performance regressions.</div></li>
+    <li><div class="question">Q3: How do you set up Alerting based on a sudden drop in a Core Web Vital score?</div></li>
+  </ol>
+
+</body>
+</html>
+
 ## Fundamentals (1–30)
 
 1. **Error Tracking**
