@@ -1,3 +1,394 @@
+## JAVASCRIPT 
+Here’s the same content rewritten in a **clean, readable, structured format**, suitable for study notes, interview prep, or documentation.
+
+---
+
+# JavaScript – Fundamentals to Advanced Concepts
+
+---
+
+## 1. Execution Context & the Call Stack
+
+**Q1.** Explain the **Creation Phase** vs. the **Execution Phase** of an Execution Context.
+
+* What happens to variable declarations in each phase?
+
+**Q2.** How does the Call Stack handle recursion?
+
+* What specifically causes a **“Maximum call stack size exceeded”** error?
+
+**Q3.** Describe the relationship between the **Global Execution Context** and **Function Execution Contexts**.
+
+---
+
+## 2. Scopes & Variable Lifecycle
+
+**Q1.** Differentiate between `var`, `let`, and `const` in terms of:
+
+* Scope
+* Hoisting
+* Temporal Dead Zone (TDZ)
+
+**Q2.** Explain **Lexical Scoping** in JavaScript.
+
+* How does the engine resolve a variable name?
+
+**Q3.** What is the difference between **block scope** and **function scope**?
+
+* Provide a scenario where this distinction causes a bug.
+
+---
+
+## 3. Primitive Types vs. Reference Types
+
+**Q1.** How are primitives stored in memory compared to objects?
+
+* Stack vs. Heap
+
+**Q2.** Explain immutability in:
+
+* Primitive strings
+* Object properties
+
+**Q3.** What happens when you pass an object to a function?
+
+* Is JavaScript pass-by-value or pass-by-reference?
+
+---
+
+## 4. Type Coercion & Equality
+
+**Q1.** Explain the **truthy/falsy** evaluation used by `if` statements.
+
+**Q2.** Walk through how the engine evaluates:
+
+```js
+[] == ![]
+```
+
+**Q3.** Why is strict equality (`===`) preferred over loose equality (`==`)?
+
+* Are there any valid use cases for `==`?
+
+---
+
+## 5. The `this` Keyword
+
+**Q1.** How is `this` determined in:
+
+* Global scope
+* Function call
+* Method call
+* Constructor call
+
+**Q2.** Compare `this` in:
+
+* Arrow functions
+* Standard functions
+
+**Q3.** How do `call`, `apply`, and `bind` manually manipulate `this`?
+
+---
+
+## 6. Functions as First-Class Citizens
+
+**Q1.** What does it mean that functions are **first-class citizens** in JavaScript?
+
+**Q2.** Difference between:
+
+* Function Declarations
+* Function Expressions
+  (especially regarding hoisting)
+
+**Q3.** What is an **IIFE (Immediately Invoked Function Expression)**?
+
+* What architectural problem did it historically solve?
+
+---
+
+## 7. Basic Event Loop (Runtime Model)
+
+**Q1.** Explain the roles of:
+
+* Call Stack
+* Web APIs
+* Callback Queue
+* Event Loop
+
+**Q2.** Why is JavaScript considered **single-threaded** despite async behavior?
+
+**Q3.** What happens if you run `while (true)` on the main thread?
+
+---
+
+# Intermediate Concepts
+
+---
+
+## 8. Closures & Lexical Environments
+
+**Q1.** Technically define a closure.
+
+* Is it the function itself or the function + its environment?
+
+**Q2.** How can closures emulate private variables?
+
+* (Module Pattern)
+
+**Q3.** Discuss memory implications of closures.
+
+* When are closed-over variables garbage-collected?
+
+---
+
+## 9. Prototypal Inheritance & the Prototype Chain
+
+**Q1.** Relationship between:
+
+* `__proto__`
+* `prototype`
+* `constructor`
+
+**Q2.** Property resolution when:
+
+* Reading a property
+* Writing a property
+  on a prototype chain
+
+**Q3.** What is **Shadowing** in prototypal inheritance?
+
+---
+
+## 10. Asynchronous JavaScript (Promises)
+
+**Q1.** What are the three Promise states?
+
+* Can native Promises be cancelled?
+
+**Q2.** Differences between:
+
+* `Promise.all`
+* `Promise.race`
+* `Promise.allSettled`
+* `Promise.any`
+
+**Q3.** What is **Promise Hell / Pyramid of Doom**?
+
+* How does chaining solve it?
+
+---
+
+## 11. Async / Await
+
+**Q1.** `async/await` is syntactic sugar over what mechanism?
+
+**Q2.** Error handling differences:
+
+* `.catch()`
+* `try/catch` in async functions
+
+**Q3.** What happens when you `await` a non-promise value?
+
+---
+
+## 12. Class Syntax (ES6+)
+
+**Q1.** How does `class` transpile to ES5?
+
+* Underlying prototype mechanics
+
+**Q2.** Explain `super()` in derived classes.
+
+* Why must it be called before `this`?
+
+**Q3.** How do static methods work and how are they inherited?
+
+---
+
+## 13. Modules (ESM vs CJS)
+
+**Q1.** Compare:
+
+* CommonJS (`require`)
+* ES Modules (`import`)
+  in terms of runtime vs build-time behavior
+
+**Q2.** Tree-shaking relies on which module system and why?
+
+**Q3.** Circular dependency behavior in:
+
+* CJS
+* ESM
+
+---
+
+## 14. Map, Set, WeakMap, WeakSet
+
+**Q1.** Why use a `Map` over a plain object?
+
+**Q2.** Garbage collection behavior of `WeakMap`.
+
+* Why is it non-iterable?
+
+**Q3.** When would you strictly require a `WeakSet`?
+
+---
+
+## 15. Iterators & Generators
+
+**Q1.** What makes an object iterable?
+
+* `Symbol.iterator`
+
+**Q2.** How do generator functions differ from normal functions?
+
+**Q3.** Explain `yield` and two-way communication with iterators.
+
+---
+
+## 16. Error Handling
+
+**Q1.** Differences between:
+
+* `Error`
+* `ReferenceError`
+* `TypeError`
+* `SyntaxError`
+
+**Q2.** How do you create a custom Error class with a preserved stack trace?
+
+**Q3.** Limitations of `try/catch` with async callbacks.
+
+---
+
+# Advanced / Senior-Level Concepts
+
+---
+
+## 17. Memory Management & Garbage Collection
+
+**Q1.** Explain **Mark and Sweep**.
+
+* How does it handle circular references vs reference counting?
+
+**Q2.** Three common memory leak patterns in SPAs.
+
+**Q3.** Difference between **Young Generation** and **Old Generation** in V8.
+
+---
+
+## 18. Event Loop: Microtasks vs Macrotasks
+
+**Q1.** Order execution of:
+
+* `setTimeout`
+* `Promise.resolve`
+* `queueMicrotask`
+* `requestAnimationFrame`
+
+**Q2.** How to mitigate main-thread blocking via chunking/yielding?
+
+**Q3.** When does the browser render UI relative to task queues?
+
+---
+
+## 19. V8 Engine Internals
+
+**Q1.** What are **Hidden Classes (Shapes)**?
+
+* Impact of dynamic property addition
+
+**Q2.** Explain **Inline Caching (IC)**.
+
+**Q3.** What causes function de-optimization (deopt)?
+
+---
+
+## 20. Metaprogramming (Proxy & Reflect)
+
+**Q1.** How do Proxies intercept operations?
+
+* Use case: validation or reactivity
+
+**Q2.** Relationship between Proxy traps and Reflect methods.
+
+**Q3.** Can you proxy a proxy?
+
+* Performance implications
+
+---
+
+## 21. Functional Programming Patterns
+
+**Q1.** Currying vs Partial Application
+
+* Implement a curry utility
+
+**Q2.** Concept of Higher-Order Functions / Components
+
+**Q3.** Function Composition (`pipe` / `compose`)
+
+* Relation to point-free style
+
+---
+
+## 22. Concurrency & Web Workers
+
+**Q1.** How do Web Workers achieve parallelism?
+
+* What can’t they access?
+
+**Q2.** Explain `SharedArrayBuffer` and `Atomics`.
+
+**Q3.** Cost of message serialization via `postMessage`.
+
+---
+
+## 23. Structured Clone & Deep Copying
+
+**Q1.** `structuredClone()` vs `JSON.parse(JSON.stringify())`
+
+**Q2.** Why deep copying is discouraged in high-performance paths?
+
+**Q3.** Implement a deep clone handling circular references.
+
+---
+
+## 24. Security Primitives in JavaScript
+
+**Q1.** Differences between:
+
+* `Object.freeze()`
+* `Object.seal()`
+* `Object.preventExtensions()`
+
+**Q2.** What is Prototype Pollution?
+
+* Defense strategies
+
+**Q3.** Risks of `eval()` and `new Function()`
+
+* Why CSP blocks them
+
+---
+
+## 25. Performance Patterns
+
+**Q1.** Memoization
+
+* Implement it
+* Memory vs CPU trade-offs
+
+**Q2.** Throttling vs Debouncing
+
+* Implement both
+
+**Q3.** How Virtualization (Windowing) works for large lists
+
+---
+
+
+
 ## JavaScript
 
 ### Fundamentals (Baseline Expectations)
