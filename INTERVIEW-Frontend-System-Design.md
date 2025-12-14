@@ -7,6 +7,74 @@ Continuing **in strict order**, same **exhaustive, senior/staff-level, wiki-read
 ## Frontend System Design
 
 ---
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+
+  <h1>Frontend System Design – Fundamentals to Advanced Concepts</h1>
+
+  <!-- Fundamentals -->
+  <h2>96. Component Design</h2>
+  <ol>
+    <li><div class="question">Q1: Define "Atomic Design" (Atoms, Molecules, Organisms).</div></li>
+    <li><div class="question">Q2: Difference between a "Smart" (Container) and "Dumb" (Presentational) component.</div></li>
+    <li><div class="question">Q3: How do you decide when to abstract a piece of UI into a reusable component?</div></li>
+  </ol>
+
+  <h2>97. State Management Architecture</h2>
+  <ol>
+    <li><div class="question">Q1: When to use Local State vs Global State vs Server State (React Query)?</div></li>
+    <li><div class="question">Q2: What is "Prop Drilling"? List 3 ways to solve it.</div></li>
+    <li><div class="question">Q3: What is a Finite State Machine (FSM)? Why is it better than boolean flags for complex UI?</div></li>
+  </ol>
+
+  <!-- Intermediate Concepts -->
+  <h2>98. API Layer Design</h2>
+  <ol>
+    <li><div class="question">Q1: REST vs GraphQL. Discuss the "Over-fetching" and "Under-fetching" problem.</div></li>
+    <li><div class="question">Q2: How do you handle API versioning on the frontend?</div></li>
+    <li><div class="question">Q3: What is a BFF (Backend for Frontend) pattern? When is it required?</div></li>
+  </ol>
+
+  <h2>99. Design Systems</h2>
+  <ol>
+    <li><div class="question">Q1: What is the difference between a Component Library and a Design System? (Tokens, Tone of Voice, Guidelines).</div></li>
+    <li><div class="question">Q2: How do you handle versioning of a design system (breaking changes)?</div></li>
+    <li><div class="question">Q3: What are Design Tokens? How do they bridge design (Figma) and code?</div></li>
+  </ol>
+
+  <h2>100. Mono-repos vs. Multi-repos</h2>
+  <ol>
+    <li><div class="question">Q1: Pros and cons of a Monorepo (e.g., Nx, Turborepo) for frontend teams.</div></li>
+    <li><div class="question">Q2: How do you manage shared dependencies in a monorepo?</div></li>
+    <li><div class="question">Q3: What is the impact of monorepos on CI/CD build times?</div></li>
+  </ol>
+
+  <!-- Advanced / Senior-Level Concepts -->
+  <h2>101. Micro-Frontends</h2>
+  <ol>
+    <li><div class="question">Q1: What problem do Micro-frontends solve? (Organizational scaling vs technical scaling).</div></li>
+    <li><div class="question">Q2: Compare implementation strategies: Iframe vs Web Components vs Module Federation.</div></li>
+    <li><div class="question">Q3: How do you handle shared state and routing between micro-frontends?</div></li>
+  </ol>
+
+  <h2>102. Application Shell & Offline First</h2>
+  <ol>
+    <li><div class="question">Q1: What is the App Shell Model?</div></li>
+    <li><div class="question">Q2: How do Service Workers enable Offline capabilities (PWA)?</div></li>
+    <li><div class="question">Q3: Explain "Optimistic UI". How do you handle rollbacks if the server request fails?</div></li>
+  </ol>
+
+  <h2>103. Large Scale Architecture</h2>
+  <ol>
+    <li><div class="question">Q1: How do you refactor a massive legacy jQuery/AngularJS app to React? (Strangler Fig Pattern).</div></li>
+    <li><div class="question">Q2: How do you enforce architecture boundaries (e.g., dependency cruisers) to prevent spaghetti code?</div></li>
+    <li><div class="question">Q3: Design a system for "Internationalization (i18n)" at scale. (Translation management, lazy loading locales, formatting).</div></li>
+  </ol>
+
+</body>
+</html>
 
 ## Fundamentals (1–30)
 
