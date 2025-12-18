@@ -190,139 +190,204 @@ An infinite `while` loop occupies the Call Stack forever. Since the Event Loop c
 
 ---
 
+# JavaScript Advanced Internals: Lead Engineer's Wiki
+
 ## 8. Closures & Lexical Environments
 
-**Q1.** Technically define a closure.
+### Q1. Defining a Closure
+Technically, a **closure** is the combination of a function bundled together (enclosed) with references to its surrounding state (the **lexical environment**). 
+* It is **not** just the function; it is the function **plus** its scope chain. 
+* Closures allow a function to access variables from an outer scope even after that outer scope has finished executing.
 
-* Is it the function itself or the function + its environment?
 
-**Q2.** How can closures emulate private variables?
 
-* (Module Pattern)
+### Q2. Emulating Private Variables
+Closures enable the **Module Pattern**, which provides encapsulation by keeping variables inaccessible to the global scope while exposing a public API.
 
-**Q3.** Discuss memory implications of closures.
+```javascript
+const CounterModule = (() => {
+  let _count = 0; // Private variable
 
-* When are closed-over variables garbage-collected?
+  return {
+    increment: () => ++_count,
+    getCount: () => _count
+  };
+})();
+
+console.log(CounterModule.getCount()); // 0
+// console.log(CounterModule._count); // undefined (Private)
+```
+
+### Q3. Memory Implications
+Variables inside a closure are **not** garbage-collected as long as the inner function exists and is reachable.
+* **Memory Leak Risk**: If you create thousands of closures that reference large objects (like DOM nodes), those objects stay in memory even if the rest of the app no longer needs them.
+* **GC Timing**: Closed-over variables are collected only when the closure itself is no longer referenced by any part of the application.
 
 ---
 
 ## 9. Prototypal Inheritance & the Prototype Chain
 
-**Q1.** Relationship between:
+### Q1. The Prototype Trinity
 
-* `__proto__`
-* `prototype`
-* `constructor`
+| Property | Description |
+| :--- | :--- |
+| `prototype` | A property on **constructor functions** used to build `__proto__` when `new` is called. |
+| `__proto__` | An internal link on an **instance** pointing to the prototype of its constructor. |
+| `constructor` | A property on the prototype that points back to the function that created the instance. |
 
-**Q2.** Property resolution when:
 
-* Reading a property
-* Writing a property
-  on a prototype chain
 
-**Q3.** What is **Shadowing** in prototypal inheritance?
+### Q2. Property Resolution
+* **Reading**: The engine checks the object. If not found, it follows the `__proto__` link up the chain until it finds the property or hits `null`.
+* **Writing**: When you assign a value (e.g., `obj.prop = 'val'`), JS usually creates the property on the **instance itself**, even if a property with that name exists on the prototype.
+
+### Q3. Shadowing
+**Shadowing** occurs when an object has a property with the same name as a property on its prototype chain. The instance property "shadows" (hides) the prototype version during lookups.
 
 ---
 
 ## 10. Asynchronous JavaScript (Promises)
 
-**Q1.** What are the three Promise states?
+### Q1. Promise States & Cancellation
+Promises exist in one of three states:
+1.  **Pending**: Initial state.
+2.  **Fulfilled**: Operation completed successfully.
+3.  **Rejected**: Operation failed.
 
-* Can native Promises be cancelled?
+* **Cancellation**: Native Promises **cannot** be cancelled. Once a Promise is initiated, it will attempt to settle. To handle cancellation, engineers typically use `AbortController`.
 
-**Q2.** Differences between:
 
-* `Promise.all`
-* `Promise.race`
-* `Promise.allSettled`
-* `Promise.any`
 
-**Q3.** What is **Promise Hell / Pyramid of Doom**?
+### Q2. Promise Combinators
 
-* How does chaining solve it?
+| Method | Behavior |
+| :--- | :--- |
+| `Promise.all` | Rejects if **any** promise fails. Resolves when **all** succeed. |
+| `Promise.race` | Settles as soon as the **first** promise settles (win or lose). |
+| `Promise.allSettled` | Waits for all promises to settle and returns an array of results/errors. |
+| `Promise.any` | Resolves as soon as the **first** promise **succeeds**. |
+
+### Q3. Promise Hell
+**Promise Hell** (or the Pyramid of Doom) occurs when multiple asynchronous operations are nested within `.then()` callbacks, making code unreadable.
+* **Chaining**: Solves this by returning a new promise from a `.then()`, allowing a flat structure: `fetch().then(r => r.json()).then(data => process(data))`.
 
 ---
 
 ## 11. Async / Await
 
-**Q1.** `async/await` is syntactic sugar over what mechanism?
+### Q1. Underlying Mechanism
+`async/await` is syntactic sugar over **Promises** and **Generators**. An `async` function automatically wraps the return value in a `Promise`, and `await` pauses execution as if it were a `yield` in a generator.
 
-**Q2.** Error handling differences:
+### Q2. Error Handling
+* **.catch()**: Used with standard promise chains.
+* **try/catch**: Used inside `async` functions. It is generally preferred for readability as it handles both synchronous and asynchronous errors in the same block.
 
-* `.catch()`
-* `try/catch` in async functions
-
-**Q3.** What happens when you `await` a non-promise value?
+### Q3. Awaiting Non-Promise Values
+If you `await` a primitive (like `await 42`), the engine wraps it in a resolved promise: `Promise.resolve(42)`. Execution still yields to the microtask queue, meaning it becomes asynchronous.
 
 ---
 
 ## 12. Class Syntax (ES6+)
 
-**Q1.** How does `class` transpile to ES5?
+### Q1. Transpilation to ES5
+Classes are "special functions." In ES5, a `class` is converted into a constructor function where methods are defined on the `.prototype` property.
 
-* Underlying prototype mechanics
+```javascript
+// ES6
+class User { constructor(name) { this.name = name; } }
 
-**Q2.** Explain `super()` in derived classes.
+// ES5 Equivalent
+function User(name) { this.name = name; }
+```
 
-* Why must it be called before `this`?
+### Q2. super() in Derived Classes
+In a subclass, `super()` calls the parent constructor.
+* **Requirement**: You **must** call `super()` before accessing `this`. This is because the parent class is responsible for initializing the object that `this` refers to.
 
-**Q3.** How do static methods work and how are they inherited?
+### Q3. Static Methods
+Static methods are defined on the class constructor itself, not the prototype. They are inherited through the constructor's prototype chain (`SubClass.__proto__ === ParentClass`).
 
 ---
 
 ## 13. Modules (ESM vs CJS)
 
-**Q1.** Compare:
+### Q1. Runtime vs. Build-time
 
-* CommonJS (`require`)
-* ES Modules (`import`)
-  in terms of runtime vs build-time behavior
+| Feature | CommonJS (CJS) | ES Modules (ESM) |
+| :--- | :--- | :--- |
+| **Syntax** | `require` / `module.exports` | `import` / `export` |
+| **Loading** | Synchronous (Runtime) | Asynchronous (Static/Build-time) |
+| **Tree-shaking** | Difficult (Dynamic) | Native (Static) |
 
-**Q2.** Tree-shaking relies on which module system and why?
+### Q2. Tree-shaking
+Tree-shaking (dead code elimination) relies on **ESM**. Because `import` and `export` are static statements (they can't be put inside an `if` block), the bundler can determine exactly which functions are used before the code even runs.
 
-**Q3.** Circular dependency behavior in:
-
-* CJS
-* ESM
+### Q3. Circular Dependencies
+* **CJS**: Returns a partially evaluated object. This often leads to `undefined` errors.
+* **ESM**: Uses "live bindings." The module record is linked before execution, so as long as the variable is eventually defined, the circular reference works.
 
 ---
 
 ## 14. Map, Set, WeakMap, WeakSet
 
-**Q1.** Why use a `Map` over a plain object?
+### Q1. Map vs. Object
+* **Keys**: `Map` keys can be any type (objects, functions, primitives). Object keys are converted to strings/symbols.
+* **Size**: `Map` has a `.size` property; objects require `Object.keys(obj).length`.
+* **Performance**: `Map` is optimized for frequent additions and removals.
 
-**Q2.** Garbage collection behavior of `WeakMap`.
+### Q2. WeakMap & Garbage Collection
+A `WeakMap` holds **weak references** to its keys (which must be objects).
+* **GC**: If no other references to the key object exist, the entry is automatically removed from the `WeakMap` and the object is garbage-collected.
+* **Non-iterable**: `WeakMap` is non-iterable because the contents depend on the current state of the GC, which is non-deterministic.
 
-* Why is it non-iterable?
-
-**Q3.** When would you strictly require a `WeakSet`?
+### Q3. WeakSet Use Case
+Strictly used for "tagging" objects. For example, checking if an object instance is valid for a specific operation without preventing that object from being collected later.
 
 ---
 
 ## 15. Iterators & Generators
 
-**Q1.** What makes an object iterable?
+### Q1. Iterable Protocol
+An object is **iterable** if it implements the `[Symbol.iterator]` method, which must return an iterator object with a `next()` method.
 
-* `Symbol.iterator`
+### Q2. Generators
+Generator functions (`function*`) can be paused and resumed. Unlike normal functions which run to completion, generators return an **Iterator** and yield values one by one.
 
-**Q2.** How do generator functions differ from normal functions?
-
-**Q3.** Explain `yield` and two-way communication with iterators.
+### Q3. yield and Two-way Communication
+`yield` not only sends values out but can also receive values back into the function:
+```javascript
+function* flow() {
+  const result = yield "Give me a value";
+  console.log(result);
+}
+const g = flow();
+g.next(); // { value: "Give me a value", done: false }
+g.next("Received!"); // Logs "Received!"
+```
 
 ---
 
 ## 16. Error Handling
 
-**Q1.** Differences between:
+### Q1. Error Types
+* **Error**: Generic base class.
+* **ReferenceError**: Accessing a variable that doesn't exist.
+* **TypeError**: Operating on a value of the wrong type (e.g., `null.map()`).
+* **SyntaxError**: Code that violates language rules (detected at parse-time).
 
-* `Error`
-* `ReferenceError`
-* `TypeError`
-* `SyntaxError`
+### Q2. Custom Error Class
+```javascript
+class DatabaseError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "DatabaseError";
+    // Error.captureStackTrace(this, DatabaseError); // Node.js specific
+  }
+}
+```
 
-**Q2.** How do you create a custom Error class with a preserved stack trace?
-
-**Q3.** Limitations of `try/catch` with async callbacks.
+### Q3. Async Callback Limitations
+`try/catch` **cannot** catch errors in asynchronous callbacks (like `setTimeout` or raw event listeners) because the `try` block finishes executing before the callback is ever added to the Call Stack. Promises or `async/await` are required to handle these gracefully.
 
 ---
 
