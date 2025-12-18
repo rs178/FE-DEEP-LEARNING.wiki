@@ -397,129 +397,211 @@ class APIError extends Error {
 `try/catch` cannot catch errors inside a `setTimeout` or a raw callback because the execution of the `try` block has already completed when the error occurs. You must handle the error **inside** the callback or use Promises.
 ---
 
+
 # Advanced / Senior-Level Concepts
 
 ---
 
+# JavaScript Engineering: Advanced Internals & Patterns
+
 ## 17. Memory Management & Garbage Collection
 
-**Q1.** Explain **Mark and Sweep**.
+### Q1. Mark and Sweep vs. Reference Counting
+Modern engines like V8 use **Mark and Sweep**. 
+* **Reference Counting**: Increments a counter for each reference. If it hits 0, it's collected. **The Flaw**: Circular references (A points to B, B points to A) stay at 1, leaking memory forever.
+* **Mark and Sweep**: Starts from "Roots" (Global, Call Stack). It traverses the graph, "marking" everything reachable. Anything unvisited is "swept." It handles circular references naturally because if the cycle isn't reachable from a root, both are swept.
 
-* How does it handle circular references vs reference counting?
 
-**Q2.** Three common memory leak patterns in SPAs.
 
-**Q3.** Difference between **Young Generation** and **Old Generation** in V8.
+### Q2. Common Memory Leak Patterns in SPAs
+1.  **Forgotten Timers/Callbacks**: `setInterval` in a component that unmounts but never calls `clearInterval`.
+2.  **Detached DOM Nodes**: Keeping a JS reference to a DOM node that has been removed from the document.
+3.  **Closures**: Accidentally holding large objects in an outer scope that an inner function references, preventing collection.
+
+### Q3. Young Generation vs. Old Generation
+V8 uses **Generational Collection**:
+* **Young Generation (Scavenge)**: Small, fast. Where new objects live. It’s split into "From-space" and "To-space." Garbage is cleared frequently.
+* **Old Generation (Mark-Sweep/Compact)**: Where objects go after surviving the Young Gen. It's larger and collected less frequently to minimize main-thread pauses (Stop-the-world).
 
 ---
 
-## 18. Event Loop: Microtasks vs Macrotasks
+## 18. Event Loop: Microtasks vs. Macrotasks
 
-**Q1.** Order execution of:
+### Q1. Execution Order
+The order is: **Synchronous Code** -> **Microtasks** -> **Rendering (RAF)** -> **Macrotasks**.
 
-* `setTimeout`
-* `Promise.resolve`
-* `queueMicrotask`
-* `requestAnimationFrame`
+1.  `queueMicrotask` & `Promise.resolve`: **Microtasks** (Execute immediately after the current script/task and before the next loop).
+2.  `requestAnimationFrame`: **Render** phase (Executes before the next repaint).
+3.  `setTimeout`: **Macrotask** (Executes in the next loop iteration).
 
-**Q2.** How to mitigate main-thread blocking via chunking/yielding?
+### Q2. Chunking/Yielding
+To prevent long-running JS from freezing the UI, "yield" back to the event loop.
 
-**Q3.** When does the browser render UI relative to task queues?
+```javascript
+async function processLargeArray(items) {
+  for (let i = 0; i < items.length; i++) {
+    process(items[i]);
+    if (i % 100 === 0) {
+      // Yield to the event loop to let the UI breathe
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+  }
+}
+```
+
+
 
 ---
 
 ## 19. V8 Engine Internals
 
-**Q1.** What are **Hidden Classes (Shapes)**?
+### Q1. Hidden Classes (Shapes)
+V8 creates **Hidden Classes** behind the scenes to optimize property lookups. 
+* **Impact**: If you add properties in a different order or dynamically, V8 creates different Hidden Classes for objects that look the same, forcing slower lookups. Always initialize properties in the constructor.
 
-* Impact of dynamic property addition
+### Q2. Inline Caching (IC)
+V8 remembers where it found a property on a specific Hidden Class. If the function is called again with the same "Shape," it skips the lookup and goes straight to the memory offset.
 
-**Q2.** Explain **Inline Caching (IC)**.
-
-**Q3.** What causes function de-optimization (deopt)?
+### Q3. De-optimization (Deopt)
+V8's "TurboFan" optimizes functions based on type stability. If you suddenly change a variable's type (e.g., from `Int` to `String`), V8 throws away the optimized machine code and falls back to interpreted bytecode.
 
 ---
 
 ## 20. Metaprogramming (Proxy & Reflect)
 
-**Q1.** How do Proxies intercept operations?
+### Q1. Proxies & Reactivity
+A `Proxy` wraps an object to intercept fundamental operations (get, set, delete).
 
-* Use case: validation or reactivity
+```javascript
+const user = { name: "Gemini" };
+const proxy = new Proxy(user, {
+  set(target, prop, value) {
+    console.log(`Setting ${prop} to ${value}`);
+    target[prop] = value;
+    return true; // Success
+  }
+});
+```
 
-**Q2.** Relationship between Proxy traps and Reflect methods.
+### Q2. Relationship with Reflect
+`Reflect` provides the default behavior for every trap. You should use `Reflect` inside a Proxy to ensure the original operation completes correctly, especially with `this` context and inheritance.
 
-**Q3.** Can you proxy a proxy?
-
-* Performance implications
+### Q3. Proxying a Proxy
+Yes, you can. However, every layer adds a performance overhead as every "get" must traverse through every handler. Use with caution in hot paths.
 
 ---
 
 ## 21. Functional Programming Patterns
 
-**Q1.** Currying vs Partial Application
+### Q1. Currying Utility
+**Currying** transforms a function of $n$ arguments into $n$ functions of 1 argument.
 
-* Implement a curry utility
+```javascript
+const curry = (fn) => {
+  return function curried(...args) {
+    if (args.length >= fn.length) return fn.apply(this, args);
+    return (...args2) => curried.apply(this, [...args, ...args2]);
+  };
+};
 
-**Q2.** Concept of Higher-Order Functions / Components
+const sum = (a, b, c) => a + b + c;
+const curriedSum = curry(sum);
+console.log(curriedSum(1)(2)(3)); // 6
+```
 
-**Q3.** Function Composition (`pipe` / `compose`)
-
-* Relation to point-free style
+### Q2. Composition (Pipe vs. Compose)
+**Pipe** flows left-to-right; **Compose** flows right-to-left.
+* **Point-free style**: Writing functions without mentioning the data they operate on (e.g., `const logic = pipe(fnA, fnB)`).
 
 ---
 
 ## 22. Concurrency & Web Workers
 
-**Q1.** How do Web Workers achieve parallelism?
+### Q1. Parallelism
+Web Workers run on a separate OS thread. They have **no access** to the DOM, `window`, or `document`. They communicate via `postMessage`.
 
-* What can’t they access?
+### Q2. SharedArrayBuffer & Atomics
+* **SAB**: Allows multiple threads (Main and Worker) to point to the same chunk of memory.
+* **Atomics**: Provides safe ways to read/write to SAB, preventing race conditions (e.g., `Atomics.add`).
 
-**Q2.** Explain `SharedArrayBuffer` and `Atomics`.
-
-**Q3.** Cost of message serialization via `postMessage`.
+### Q3. postMessage Cost
+Data sent via `postMessage` is copied using the **Structured Clone Algorithm**. For large datasets, this can cause a "serialization bottleneck." Use **Transferables** (like `ArrayBuffer`) to transfer ownership without copying.
 
 ---
 
 ## 23. Structured Clone & Deep Copying
 
-**Q1.** `structuredClone()` vs `JSON.parse(JSON.stringify())`
+### Q1. Comparison
 
-**Q2.** Why deep copying is discouraged in high-performance paths?
+| Feature | `JSON.parse/stringify` | `structuredClone()` |
+| :--- | :--- | :--- |
+| **Dates/RegExp** | Lost (converted to string) | Preserved |
+| **Circular Refs** | Throws Error | Handled correctly |
+| **Undefined/Maps** | Stripped/Lost | Preserved |
 
-**Q3.** Implement a deep clone handling circular references.
+### Q2. Performance trade-off
+Deep copying recursively visits every node. In high-performance paths (like 60fps animations), this causes "GC pressure" and significant CPU latency. Prefer **Immutability patterns** (like `immer` or object spreads) where possible.
+
+### Q3. Deep Clone with Circular Refs
+```javascript
+function deepClone(obj, hash = new WeakMap()) {
+  if (Object(obj) !== obj) return obj; // primitives
+  if (hash.has(obj)) return hash.get(obj); // circular ref
+  
+  const result = Array.isArray(obj) ? [] : {};
+  hash.set(obj, result);
+  
+  Object.keys(obj).forEach(key => {
+    result[key] = deepClone(obj[key], hash);
+  });
+  return result;
+}
+```
 
 ---
 
-## 24. Security Primitives in JavaScript
+## 24. Security Primitives
 
-**Q1.** Differences between:
+### Q1. Object Protection
 
-* `Object.freeze()`
-* `Object.seal()`
-* `Object.preventExtensions()`
+| Method | Add Properties | Delete Properties | Modify Values |
+| :--- | :---: | :---: | :---: |
+| `preventExtensions` | No | Yes | Yes |
+| `seal` | No | No | Yes |
+| `freeze` | No | No | No |
 
-**Q2.** What is Prototype Pollution?
-
-* Defense strategies
-
-**Q3.** Risks of `eval()` and `new Function()`
-
-* Why CSP blocks them
+### Q2. Prototype Pollution
+Attacker injects properties into `Object.prototype` (often via unsafe merge/JSON). 
+* **Defense**: Use `Object.create(null)` for maps, validate inputs, or use `Map` instead of plain objects.
 
 ---
 
 ## 25. Performance Patterns
 
-**Q1.** Memoization
+### Q1. Memoization Implementation
+Trade memory (the cache) for CPU (the calculation).
 
-* Implement it
-* Memory vs CPU trade-offs
+```javascript
+function memoize(fn) {
+  const cache = new Map();
+  return (...args) => {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) return cache.get(key);
+    const result = fn(...args);
+    cache.set(key, result);
+    return result;
+  };
+}
+```
 
-**Q2.** Throttling vs Debouncing
+### Q2. Throttle vs. Debounce
+* **Debounce**: Wait until the "noise" stops (e.g., Search input).
+* **Throttle**: Execute at most once per $X$ ms (e.g., Scroll/Resize).
 
-* Implement both
 
-**Q3.** How Virtualization (Windowing) works for large lists
+
+### Q3. Virtualization (Windowing)
+Instead of rendering 10,000 list items, you only render what fits in the viewport + a small buffer. As the user scrolls, you swap the data in the existing DOM nodes, keeping the DOM tree small and memory usage low.
 
 ---
 
