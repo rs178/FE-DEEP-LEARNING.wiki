@@ -1,6 +1,4 @@
 
-## JavaScript Fundamentals – Lead Frontend Engineer (10+ Years Experience)
-
 ## JavaScript Execution Model
 
 ### 1. How does JavaScript execute code in a single-threaded environment?
