@@ -1,10 +1,6 @@
 
 ## JavaScript Fundamentals – Lead Frontend Engineer (10+ Years Experience)
 
-This document explains **core JavaScript fundamentals in depth**, from the perspective of a senior/lead frontend engineer. Each section contains **numbered questions**, **clear mental models**, and **JavaScript code examples** where appropriate.
-
----
-
 ## JavaScript Execution Model
 
 ### 1. How does JavaScript execute code in a single-threaded environment?
