@@ -1,1 +1,2 @@
-[CSS-SPECIFICITY](https://github.com/rs178/FE-DEEP-LEARNING/wiki/CSS-SPECIFICITY)
+1. [CSS-SPECIFICITY](https://github.com/rs178/FE-DEEP-LEARNING/wiki/CSS-SPECIFICITY)
+1. [Pseudo-classes-and-pseudo-elements](https://github.com/rs178/FE-DEEP-LEARNING/wiki/Pseudo-classes-and-pseudo-elements)
