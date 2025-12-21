@@ -192,5 +192,113 @@ Layer order (utility > base) trumps selector specificity.
 | `*`, `:`, `>`, `+`, `~` | `(0,0,0)` | No weight added. |
 | `:where()` | `(0,0,0)` | Explicitly strips specificity from arguments. |
 
-**Would you like me to move on to a similarly detailed Q&A for the CSS Box Model or Layout algorithms?**
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>CSS <strong><code inline="">@layer</code></strong> is a modern feature (Cascade Layers) that gives you <strong>explicit control over the CSS cascade</strong>, making large stylesheets, design systems, and frameworks far more predictable.</p><p>Below is a <strong>complete, practical, and structured guide</strong>—from basics to advanced usage—with clear examples.</p><hr><h1>1. What is <code inline="">@layer</code>?</h1><p><code inline="">@layer</code> lets you <strong>group CSS rules into named layers</strong> and define <strong>which layer has priority</strong>, <em>independent of selector specificity and source order</em>.</p><h3>Why it exists</h3><p>Before <code inline="">@layer</code>, cascade priority depended on:</p><ol><li><p>Importance (<code inline="">!important</code>)</p></li><li><p>Specificity</p></li><li><p>Source order</p></li></ol><p>This caused problems when:</p><ul><li><p>Overriding framework styles</p></li><li><p>Maintaining large apps</p></li><li><p>Combining multiple CSS sources</p></li></ul><p><strong>Cascade Layers add a new, higher-level ordering system.</strong></p><hr><h1>2. Where <code inline="">@layer</code> fits in the Cascade</h1><p>The cascade order becomes:</p><ol><li><p><strong>User agent styles</strong> (browser defaults)</p></li><li><p><strong>User styles</strong></p></li><li><p><strong>Author styles</strong></p><ul><li><p><code inline="">!important</code></p></li><li><p><strong>Cascade layers</strong></p></li><li><p>Specificity</p></li><li><p>Source order</p></li></ul></li></ol><p>➡️ <strong>Layer order beats selector specificity</strong></p><hr><h1>3. Basic Syntax</h1><pre><code class="language-css">@layer utilities {
+  .text-center {
+    text-align: center;
+  }
+}
+</code></pre><p>This defines a layer named <code inline="">utilities</code>.</p><hr><h1>4. Declaring Layer Order (MOST IMPORTANT)</h1><h3>The order you declare layers determines priority</h3><pre><code class="language-css">@layer reset, base, components, utilities;
+</code></pre><p><strong>Priority (highest → lowest):</strong></p><pre><code>utilities
+components
+base
+reset
+</code></pre><p>➡️ Later layers override earlier ones</p><hr><h1>5. Simple Example: Layer vs Specificity</h1><pre><code class="language-css">@layer base {
+  button {
+    background: blue;
+  }
+}
+
+@layer components {
+  .btn.primary {
+    background: red;
+  }
+}
+</code></pre><p>Even though <code inline="">.btn.primary</code> is more specific:</p><p>✅ <strong>Result:</strong> <code inline="">background: red</code><br>Because <code inline="">components</code> is declared later than <code inline="">base</code>.</p><hr><h1>6. Inline Layer Definitions</h1><p>You can declare and define in one step:</p><pre><code class="language-css">@layer components {
+  .card {
+    padding: 1rem;
+    border-radius: 8px;
+  }
+}
+</code></pre><hr><h1>7. Layers Without Order (Implicit Order)</h1><p>If you don’t define order explicitly:</p><pre><code class="language-css">@layer a {
+  p { color: red; }
+}
+
+@layer b {
+  p { color: blue; }
+}
+</code></pre><p>Order depends on <strong>first appearance</strong> in the stylesheet.</p><p>⚠️ This can lead to bugs—<strong>always declare layer order explicitly</strong>.</p><hr><h1>8. Nested Layers</h1><p>Layers can be nested for structure:</p><pre><code class="language-css">@layer components {
+  @layer buttons {
+    .btn {
+      padding: 0.5rem 1rem;
+    }
+  }
+}
+</code></pre><p>Full name becomes:</p><pre><code>components.buttons
+</code></pre><hr><h1>9. Unlayered CSS (Default Layer)</h1><p>CSS <strong>not inside any layer</strong> goes into an <strong>implicit top layer</strong>.</p><pre><code class="language-css">p {
+  color: green;
+}
+
+@layer base {
+  p {
+    color: blue;
+  }
+}
+</code></pre><p>✅ Result: <strong>green</strong></p><p>Why?</p><ul><li><p>Unlayered styles override layered ones by default.</p></li></ul><p>📌 Best practice: <strong>Put everything into layers</strong></p><hr><h1>10. Using <code inline="">@layer</code> with <code inline="">@import</code></h1><pre><code class="language-css">@import "reset.css" layer(reset);
+@import "theme.css" layer(base);
+@import "components.css" layer(components);
+</code></pre><p>Then define order:</p><pre><code class="language-css">@layer reset, base, components;
+</code></pre><p>Perfect for frameworks and libraries.</p><hr><h1>11. Common Layer Architecture (Best Practice)</h1><pre><code class="language-css">@layer reset, base, layout, components, utilities;
+</code></pre><h3>What goes where:</h3>
+Layer | Purpose
+-- | --
+reset | Normalize/reset CSS
+base | HTML element styles
+layout | Grid, containers
+components | Buttons, cards
+utilities | Single-purpose helpers
+
+<hr><h1>12. Utilities Layer Example</h1><pre><code class="language-css">@layer utilities {
+  .mt-2 { margin-top: 0.5rem; }
+  .text-bold { font-weight: bold; }
+}
+</code></pre><p>Utilities override everything else.</p><hr><h1>13. <code inline="">!important</code> vs Layers</h1><p><code inline="">!important</code> still wins <strong>within the same origin</strong>, but:</p><pre><code class="language-css">@layer base {
+  p {
+    color: blue !important;
+  }
+}
+
+@layer utilities {
+  p {
+    color: red;
+  }
+}
+</code></pre><p>✅ Result: <strong>red</strong></p><p>Layer order beats <code inline="">!important</code>.</p><hr><h1>14. Layer + Specificity Example</h1><pre><code class="language-css">@layer base {
+  .card p {
+    color: blue;
+  }
+}
+
+@layer utilities {
+  p {
+    color: red;
+  }
+}
+</code></pre><p>Even though <code inline="">.card p</code> is more specific:</p><p>✅ Result: <strong>red</strong></p><hr><h1>15. Partial Overrides with Layers</h1><pre><code class="language-css">@layer components {
+  .btn {
+    background: blue;
+    color: white;
+  }
+}
+
+@layer utilities {
+  .bg-red {
+    background: red;
+  }
+}
+</code></pre><p>HTML:</p><pre><code class="language-html">&lt;button class="btn bg-red"&gt;Click&lt;/button&gt;
+</code></pre><p>✔️ Background overridden<br>✔️ Text color preserved</p><hr><h1>16. Debugging Layers (DevTools)</h1><p>Modern browsers show:</p><ul><li><p>Layer name</p></li><li><p>Layer order</p></li><li><p>Whether a rule lost due to layer priority</p></li></ul><p>📍 Chrome DevTools → Styles → Cascade Layers</p><hr><h1>17. Browser Support</h1><ul><li><p>Chrome 99+</p></li><li><p>Firefox 97+</p></li><li><p>Safari 15.4+</p></li></ul><p>✅ Safe for modern production</p><hr><h1>18. When You SHOULD Use <code inline="">@layer</code></h1><p>✔ Large projects<br>✔ Design systems<br>✔ CSS frameworks<br>✔ Micro-frontends<br>✔ Component libraries</p><hr><h1>19. When You Might NOT Need It</h1><p>✖ Small static pages<br>✖ Single-file CSS<br>✖ Quick prototypes</p><hr><h1>20. Summary</h1><h3>Key Rules to Remember</h3><ul><li><p><strong>Declare layer order first</strong></p></li><li><p><strong>Later layers override earlier ones</strong></p></li><li><p><strong>Layer order &gt; specificity</strong></p></li><li><p><strong>Unlayered CSS overrides layered CSS</strong></p></li><li><p><strong>Use layers for architecture, not styling tricks</strong></p></li></ul><hr></body></html><!--EndFragment-->
+</body>
+</html>
 
