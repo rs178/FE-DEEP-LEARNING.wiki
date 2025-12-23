@@ -2,7 +2,7 @@
 1. [CSS-SPECIFICITY](https://github.com/rs178/FE-DEEP-LEARNING/wiki/CSS-SPECIFICITY)
 1. [Pseudo-classes-and-pseudo-elements](https://github.com/rs178/FE-DEEP-LEARNING/wiki/Pseudo-classes-and-pseudo-elements)
 1. [CSS-Box-Model](https://github.com/rs178/FE-DEEP-LEARNING/wiki/CSS-Box-Model)
-1. Layout
+1. [Layout flex grid](https://github.com/rs178/FE-DEEP-LEARNING/wiki/Layout-%E2%80%90-Flex,-Grid)
 1. Positioning
 ## JavaScript
 1. this keyword
