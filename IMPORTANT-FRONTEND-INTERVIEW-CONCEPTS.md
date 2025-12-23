@@ -1,7 +1,7 @@
 ## CSS
 1. [CSS-SPECIFICITY](https://github.com/rs178/FE-DEEP-LEARNING/wiki/CSS-SPECIFICITY)
 1. [Pseudo-classes-and-pseudo-elements](https://github.com/rs178/FE-DEEP-LEARNING/wiki/Pseudo-classes-and-pseudo-elements)
-1. Box model
+1. [CSS-Box-Model](https://github.com/rs178/FE-DEEP-LEARNING/wiki/CSS-Box-Model)
 1. Layout
 1. Positioning
 ## JavaScript
