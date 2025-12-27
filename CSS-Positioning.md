@@ -1,4 +1,4 @@
-````markdown
+
 ## CSS Positioning — Interview-Ready Master Guide / Cheat Sheet
 
 ---
@@ -329,4 +329,4 @@ document.addEventListener("mousemove", (e) => {
 > **CSS Positioning is for UI behavior, not layout structure.**
 
 
-````
+
