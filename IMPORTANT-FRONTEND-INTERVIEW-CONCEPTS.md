@@ -11,6 +11,7 @@
 1.  Async-style code
 1.  Promises
 1.  Timers (setTimeout(), setInterval())
+
 ## JavaScript design patterns
 1. Observer pattern
 1.  Module pattern
@@ -22,3 +23,6 @@
 ## DOM manipulation
 1. DOM manipulation in Vanilla JS (most)
 1. React
+
+## GFE75 ( JS Functions )
+1. [Debounce](https://github.com/rs178/FE-DEEP-LEARNING/wiki/Debounce)
