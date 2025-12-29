@@ -241,7 +241,7 @@ If you want next:
 - Frame budget (16.6ms) mental model
 
 Just say the word.
-````
+
 
 ## Mental Model: Main Thread vs JavaScript Runtime (Interview-Ready Cheat Sheet)
 
@@ -632,6 +632,169 @@ typeof window; // "undefined"
 | `globalThis` | JavaScript (ECMAScript) |
 
 ---
+
+## What Provides `window` in the Browser? (Interview-Ready Explanation)
+
+### One-Line Answer (Interview Gold)
+> **`window` is provided by the browser’s Web APIs and is exposed to JavaScript by the JavaScript runtime running on the main thread.**
+
+---
+
+## Where `window` Comes From (Mental Model)
+
+```
+Browser
+└── Renderer Process
+    ├── Main Thread
+    │   ├── JavaScript Runtime
+    │   │   ├── JS Engine (V8)
+    │   │   └── Global Object Binding
+    │   │        └── window  ← injected here
+    │   ├── DOM
+    │   └── Rendering Pipeline
+    │
+    └── Web APIs (Browser Implementations)
+        ├── DOM APIs
+        ├── Timers
+        ├── Fetch
+        ├── Storage
+        └── etc.
+```
+
+---
+
+## Precise Breakdown
+
+### 1. Is `window` part of JavaScript?
+❌ No
+
+JavaScript (ECMAScript) defines:
+- Variables
+- Functions
+- Objects
+- `globalThis`
+
+It does **not** define:
+- `window`
+- `document`
+- `alert`
+- `setTimeout`
+
+---
+
+### 2. Who Actually Implements `window`?
+
+| Layer | Role |
+|---|---|
+| **Browser (Renderer)** | Implements `window` |
+| **Web APIs** | Define what `window` contains |
+| **JS Runtime** | Exposes it to JS |
+| **JS Engine** | Executes code that uses it |
+
+➡️ `window` is a **browser-implemented object**, not a JS object defined by the language.
+
+---
+
+## What Is `window`, Conceptually?
+
+> **`window` represents the browser window / tab and acts as the global object for JavaScript running in that page.**
+
+It is:
+- The **global scope** in browsers
+- A **bridge** to browser features
+
+---
+
+## What Does `window` Contain?
+
+| Category | Examples |
+|------|---------|
+| DOM access | `window.document` |
+| Timers | `setTimeout`, `setInterval` |
+| Networking | `fetch` |
+| Storage | `localStorage`, `sessionStorage` |
+| UI APIs | `alert`, `confirm` |
+| Window control | `location`, `history` |
+
+---
+
+## Relationship: `window` vs `globalThis`
+
+```javascript
+window === globalThis; // true (in browsers)
+```
+
+### Why this matters
+- `globalThis` is **standard JavaScript**
+- `window` is **browser-specific**
+- Browsers bind `window` to `globalThis`
+
+---
+
+## Why Node.js Doesn’t Have `window`
+
+```
+Node.js Runtime
+├── JS Engine (V8)
+├── Node APIs
+└── Global Object: global
+```
+
+```javascript
+typeof window; // "undefined"
+```
+
+Because:
+- Node.js is not a browser
+- No DOM
+- No browser window
+
+---
+
+## Where Does `window` Live (Thread-wise)?
+
+- `window` is **created by the renderer process**
+- Accessible on the **main thread**
+- Owned by the **browser**, not JS
+
+➡️ Workers don’t have `window`.
+
+```javascript
+// Web Worker
+typeof window; // "undefined"
+```
+
+---
+
+## Common Interview Pitfalls
+
+### ❌ Incorrect
+- “`window` is part of JavaScript”
+- “`window` comes from V8”
+
+### ✅ Correct
+- “`window` is provided by the browser’s Web APIs and exposed by the JS runtime”
+
+---
+
+## Final Interview-Ready Summary
+
+> **`window` is a browser-provided global object implemented in the renderer process as part of the Web APIs. The JavaScript runtime exposes it to JavaScript running on the main thread, where it serves as the global object and gateway to browser functionality.**
+
+---
+
+## Ultra-Short Cheat Sheet
+
+| Item | Provided By |
+|---|---|
+| `window` | Browser (Web APIs) |
+| `document` | DOM (Web API) |
+| `setTimeout` | Web API |
+| `Promise` | JavaScript (ECMAScript) |
+| `globalThis` | JavaScript (ECMAScript) |
+
+---
+
 
 
 
