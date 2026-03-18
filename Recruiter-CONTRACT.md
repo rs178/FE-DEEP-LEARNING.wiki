@@ -25,3 +25,28 @@ If I were extending that work today, I’d layer in an LLM to generate summaries
 * Built AI-powered enterprise search experiences by integrating IBM Watson cognitive APIs for semantic search and contextual query understanding
 * Improved search relevance by integrating NLP-driven query understanding and intelligent result ranking
 * Established the foundation for GenAI-ready architectures, including retrieval-augmented generation (RAG) and AI-driven summarization
+
+## RECENT WORK
+“Currently, I’m focused on a front-end modernization - nextgen initiative where we’re improving performance and maintainability of a large-scale public website.
+
+A big part of my work has been optimizing bundle size and improving Core Web Vitals—I led efforts that reduced vendor bundle size by about 37%, which directly improved load times and user experience.
+
+I’ve also been working on architecting a centralized search module in React, integrating IBM Watson APIs to enable more intelligent and context-aware search experiences. That work has started to move toward AI-enhanced search and lays the foundation for GenAI-based capabilities like summarization.
+
+In addition, I’ve built reusable React components and modules that are used across key customer journeys, with a strong focus on responsiveness, accessibility, and integration with CMS systems.
+
+##  What kind of roles are you targeting right now?
+
+“I’m primarily targeting senior frontend or full-stack leaning frontend roles where React is the core technology.
+
+More specifically, I’m interested in roles that involve building user-facing experiences on top of AI or GenAI systems—things like AI-powered search, assistants, or intelligent workflows.
+
+I enjoy working on architecture, performance, and reusable systems, so roles where I can contribute at that level while also staying hands-on are ideal for me.”
+
+## “Why are you considering a change?
+
+“I’ve had a great experience at Ameriprise and learned a lot, especially around large-scale frontend systems and performance optimization.
+
+At this point, I’m looking to align my next role more closely with GenAI-focused work. I’ve had some exposure to AI-driven features, but I’d like to be in an environment where that’s a core focus—especially working on prototyping and building new AI-powered user experiences.
+
+This role stood out to me because it sits right at that intersection of React and GenAI, which is exactly the direction I’m looking to grow in.”
