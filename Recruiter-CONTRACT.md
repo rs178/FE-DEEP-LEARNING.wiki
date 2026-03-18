@@ -71,3 +71,13 @@ So while my production experience has been more CMS-driven SSR, I’m comfortabl
 At Siemens, for example, I worked on enterprise applications where the backend was built in C#, and I collaborated closely with backend engineers to ensure smooth API integration, efficient data handling, and scalable UI behavior.
 
 I’m comfortable working with REST APIs, handling authentication, error handling, and optimizing data fetching strategies.”
+# GenAI
+# What experience do you have with AI or GenAI?
+
+“I’ve worked on AI-driven features primarily in the context of search and content discovery.
+
+At IBM, I was part of the Watson platform, where I built frontend interfaces for cognitive solutions, which gave me early exposure to how AI systems are consumed in real applications.
+
+More recently at Ameriprise, I’ve worked on integrating AI-powered search by connecting our React frontend with IBM Watson APIs. This involved enabling more context-aware and intelligent search experiences rather than simple keyword matching.
+
+That work has started evolving toward GenAI-style capabilities, like improving how results are interpreted and setting the foundation for things like summarization and conversational experiences.
