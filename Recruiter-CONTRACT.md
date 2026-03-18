@@ -35,7 +35,7 @@ I’ve also been working on architecting a centralized search module in React, i
 
 In addition, I’ve built reusable React components and modules that are used across key customer journeys, with a strong focus on responsiveness, accessibility, and integration with CMS systems.
 
-##  What kind of roles are you targeting right now?
+#  What kind of roles are you targeting right now?
 
 “I’m primarily targeting senior frontend or full-stack leaning frontend roles where React is the core technology.
 
@@ -43,7 +43,7 @@ More specifically, I’m interested in roles that involve building user-facing e
 
 I enjoy working on architecture, performance, and reusable systems, so roles where I can contribute at that level while also staying hands-on are ideal for me.”
 
-## “Why are you considering a change?
+# “Why are you considering a change?
 
 “I’ve had a great experience at Ameriprise and learned a lot, especially around large-scale frontend systems and performance optimization.
 
