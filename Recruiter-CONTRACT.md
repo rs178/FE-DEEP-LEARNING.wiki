@@ -51,7 +51,7 @@ At this point, I’m looking to align my next role more closely with GenAI-focus
 
 This role stood out to me because it sits right at that intersection of React and GenAI, which is exactly the direction I’m looking to grow in.”
 
-#“How strong are you with React?”
+# How strong are you with React?
 
 “I’d consider myself very strong in React. I’ve been working with it extensively in my current role at Ameriprise, building large-scale, customer-facing applications.
 
