@@ -89,3 +89,13 @@ That work has started evolving toward GenAI-style capabilities, like improving h
 In my current role, I integrated Watson-based search into a React application to replace a legacy system. This involved handling API orchestration, transforming responses into usable UI data, and optimizing the user experience around search relevance and performance.
 
 While I haven’t directly worked with OpenAI APIs in production yet, I’m familiar with how they work—prompt/response patterns, streaming responses, and integrating them into UI workflows—and I’ve been exploring that space actively.”
+
+# “Can you describe a GenAI-related project?”
+
+“One relevant project is the AI-enhanced enterprise search I built at Ameriprise.
+
+The goal was to move beyond traditional keyword-based search and create a more intelligent, context-aware experience. I architected a centralized React-based search module that integrates with Watson APIs and supports dynamic, full-page content instead of just structured documents.
+
+From a GenAI perspective, this laid the groundwork for more advanced capabilities—like summarizing results, improving query understanding, and eventually enabling conversational search experiences.
+
+My role focused on designing the frontend architecture, handling API integration, and ensuring the experience was fast, intuitive, and scalable.”
