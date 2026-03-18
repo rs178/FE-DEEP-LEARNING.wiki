@@ -50,3 +50,24 @@ I enjoy working on architecture, performance, and reusable systems, so roles whe
 At this point, I’m looking to align my next role more closely with GenAI-focused work. I’ve had some exposure to AI-driven features, but I’d like to be in an environment where that’s a core focus—especially working on prototyping and building new AI-powered user experiences.
 
 This role stood out to me because it sits right at that intersection of React and GenAI, which is exactly the direction I’m looking to grow in.”
+
+#“How strong are you with React?”
+
+“I’d consider myself very strong in React. I’ve been working with it extensively in my current role at Ameriprise, building large-scale, customer-facing applications.
+
+My experience goes beyond just building components—I’ve worked on architecture, performance optimization, state management with Redux Toolkit, and building reusable design systems. I’ve also focused heavily on Core Web Vitals, SSR strategies, and scalable frontend patterns.”
+
+# “Have you worked with Next.js or SSR?”
+“Yes—I’ve worked with server-side rendering in the context of React applications integrated with Bloomreach CMS. In that setup, content was rendered on the server side to improve performance and SEO, and I worked on building React components that consumed CMS-driven data in that SSR flow.
+
+I’ve also explored Next.js independently, so I’m familiar with its SSR and SSG patterns like getServerSideProps and getStaticProps, and how it handles routing and data fetching.
+
+So while my production experience has been more CMS-driven SSR, I’m comfortable working with modern SSR frameworks like Next.js as well.”
+# Backend C#
+“Have you worked with APIs built in ASP.NET?”
+
+“Yes, I’ve integrated extensively with ASP.NET Core APIs.
+
+At Siemens, for example, I worked on enterprise applications where the backend was built in C#, and I collaborated closely with backend engineers to ensure smooth API integration, efficient data handling, and scalable UI behavior.
+
+I’m comfortable working with REST APIs, handling authentication, error handling, and optimizing data fetching strategies.”
