@@ -99,3 +99,19 @@ The goal was to move beyond traditional keyword-based search and create a more i
 From a GenAI perspective, this laid the groundwork for more advanced capabilities—like summarizing results, improving query understanding, and eventually enabling conversational search experiences.
 
 My role focused on designing the frontend architecture, handling API integration, and ensuring the experience was fast, intuitive, and scalable.”
+
+# “How would you integrate AI into a UI experience?”
+
+“I think the key is to make AI feel intuitive and useful rather than overwhelming.
+
+From a frontend perspective, I’d focus on a few things:
+
+Designing clear interaction patterns—like search, chat, or recommendations
+
+Handling asynchronous and streaming responses smoothly in the UI
+
+Providing feedback states like loading, partial responses, or confidence indicators
+
+Ensuring results are explainable and easy to refine
+
+For example, in a search experience, AI could enhance query understanding or provide summarized results, but the UI should still give users control to explore and refine.
