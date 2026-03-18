@@ -81,3 +81,11 @@ At IBM, I was part of the Watson platform, where I built frontend interfaces for
 More recently at Ameriprise, I’ve worked on integrating AI-powered search by connecting our React frontend with IBM Watson APIs. This involved enabling more context-aware and intelligent search experiences rather than simple keyword matching.
 
 That work has started evolving toward GenAI-style capabilities, like improving how results are interpreted and setting the foundation for things like summarization and conversational experiences.
+
+# Have you worked with APIs like OpenAI, Watson, etc.?
+
+“Yes, I’ve worked extensively with IBM Watson APIs, particularly for search and cognitive capabilities.
+
+In my current role, I integrated Watson-based search into a React application to replace a legacy system. This involved handling API orchestration, transforming responses into usable UI data, and optimizing the user experience around search relevance and performance.
+
+While I haven’t directly worked with OpenAI APIs in production yet, I’m familiar with how they work—prompt/response patterns, streaming responses, and integrating them into UI workflows—and I’ve been exploring that space actively.”
