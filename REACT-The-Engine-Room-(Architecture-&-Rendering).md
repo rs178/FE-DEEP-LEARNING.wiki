@@ -88,7 +88,7 @@ Best for... | API calls, event listeners, logging. | Measuring DOM elements (wid
 ### 1. UseEffect - Doesn't block the paint, Best for API calls, event listeners, logging.
 ### 1. useLayoutEffect- Slower. It delays the user seeing the page. Measuring DOM elements (width, height, scroll position).
 
-## REACT FIBER 
+# "What is React Fiber, and what problem did it solve compared to the old stack reconciler?"
 Think of **React Fiber** as the upgrade from a **single-lane country road** to a **multi-lane smart highway**.
 
 Before Fiber (React 15 and earlier), React used what is now called the **Stack Reconciler**. It worked fine for simple apps, but it had a "blocking" problem that made complex apps feel janky.
