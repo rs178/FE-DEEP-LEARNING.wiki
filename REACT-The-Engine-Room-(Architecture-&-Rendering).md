@@ -185,12 +185,11 @@ Without Fiber, features like **Concurrent Mode**, **Suspense** (loading states),
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
-Optimization | Purpose | When to use?
--- | -- | --
-React.memo | Prevents child re-render when parent re-renders. | Heavy components with stable props.
-useMemo | Caches a computed value or object reference. | Expensive math or stable object props.
-useCallback | Caches a function reference. | Passing functions to memoized children.
-State Colocation | Move state to the smallest component possible. | Always. This is the best first step.
+
+1. React.memo | Prevents child re-render when parent re-renders. | Heavy components with stable props.
+1. useMemo | Caches a computed value or object reference. | Expensive math or stable object props.
+1. useCallback | Caches a function reference. | Passing functions to memoized children.
+1. State Colocation | Move state to the smallest component possible. | Always. This is the best first step.
 
 </body></html><!--EndFragment-->
 </body>
