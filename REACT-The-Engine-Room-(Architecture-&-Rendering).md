@@ -194,3 +194,114 @@ Without Fiber, features like **Concurrent Mode**, **Suspense** (loading states),
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+# 7. React Optimization: Broken vs. Fixed React.Memo
+When using these tools, the most common mistake is forgetting Referential Equality. If you pass a "new" object or function into a memoized component, the memoization will fail.
+
+1. React.memo & useMemo (Objects/Arrays)
+The Problem: In JavaScript, [] === [] is false. Every time a parent component renders, any object or array defined inside it is "new," which triggers children to re-render even if the data looks the same.
+
+❌ Broken (Re-renders every time)
+JavaScript
+const Child = React.memo(({ data }) => {
+  console.log("Child rendered!");
+  return <div>{data.Source}</div>;
+});
+
+function Parent() {
+  const [count, setCount] = React.useState(0);
+  
+  // This object is recreated on EVERY click, breaking React.memo
+  const userSettings = { Source: "GitHub Wiki" }; 
+
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
+      <Child data={userSettings} />
+    </>
+  );
+}
+✅ Fixed (Stable Reference)
+JavaScript
+function Parent() {
+  const [count, setCount] = React.useState(0);
+
+  // useMemo ensures the object reference stays the same
+  const userSettings = React.useMemo(() => ({ Source: "GitHub Wiki" }), []);
+
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>Count: {count}</button>
+      <Child data={userSettings} />
+    </>
+  );
+}
+2. React.memo & useCallback (Functions)
+The Problem: Just like objects, functions are recreated on every render. If you pass an inline function to a memoized child, that child will always re-render.
+
+❌ Broken (Re-renders every time)
+JavaScript
+const Button = React.memo(({ onClick }) => {
+  console.log("Button rendered!");
+  return <button onClick={onClick}>Click Me</button>;
+});
+
+function Parent() {
+  const [text, setText] = React.useState("");
+
+  // This function is "new" every time the user types
+  const handleClick = () => { console.log("Clicked"); };
+
+  return (
+    <>
+      <input onChange={(e) => setText(e.target.value)} />
+      <Button onClick={handleClick} />
+    </>
+  );
+}
+✅ Fixed (Stable Function)
+JavaScript
+function Parent() {
+  const [text, setText] = React.useState("");
+
+  // useCallback freezes the function so it doesn't change
+  const handleClick = React.useCallback(() => {
+    console.log("Clicked");
+  }, []); // Dependencies go here
+
+  return (
+    <>
+      <input onChange={(e) => setText(e.target.value)} />
+      <Button onClick={handleClick} />
+    </>
+  );
+}
+3. useMemo (Expensive Calculations)
+The Problem: Running heavy logic (like filtering 5,000 rows) on every single keystroke or unrelated state change.
+
+❌ Broken (Sluggish Performance)
+JavaScript
+function SearchList({ items }) {
+  const [query, setQuery] = React.useState("");
+
+  // This runs on EVERY render, even if 'items' hasn't changed
+  const filteredItems = items.filter(item => item.includes(query));
+
+  return (
+    <input value={query} onChange={e => setQuery(e.target.value)} />
+  );
+}
+✅ Fixed (Computed only when needed)
+JavaScript
+function SearchList({ items }) {
+  const [query, setQuery] = React.useState("");
+
+  // Only re-calculates if 'items' or 'query' actually change
+  const filteredItems = React.useMemo(() => {
+    return items.filter(item => item.includes(query));
+  }, [items, query]);
+
+  return (
+    <input value={query} onChange={e => setQuery(e.target.value)} />
+  );
+}
