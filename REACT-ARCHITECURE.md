@@ -4,7 +4,7 @@ Here is a breakdown of how React manages your UI, step by step.
 
 ---
 
-# **1. Real DOM vs. Virtual DOM (The Blueprint Analogy)**
+## **1. Real DOM vs. Virtual DOM (The Blueprint Analogy)**
 
 To understand React, you first have to understand the bottleneck it was built to bypass.
 
@@ -12,14 +12,14 @@ To understand React, you first have to understand the bottleneck it was built to
 * **The Virtual DOM:** This is a lightweight JavaScript copy of the Real DOM. Think of it as the **blueprint** for the house. Drawing a new wall on a blueprint is incredibly fast and cheap. When state changes in your app, React creates a new Virtual DOM first, rather than touching the physical house right away. 
 
 
-### **2. Reconciliation (Spotting the Differences)**
+## **2. Reconciliation (Spotting the Differences)**
 
 Once React has a new Virtual DOM (the new blueprint) and the old Virtual DOM (the previous blueprint), it needs to figure out exactly what changed. This process is called **Reconciliation**.
 
 * **The Diffing Algorithm:** React compares the two Virtual DOM trees using a highly optimized "diffing" algorithm. 
 * **The Goal:** Find the absolute minimum number of changes required. If you only changed the text inside one specific button, React's reconciliation process ensures that *only* that specific button is flagged for an update, ignoring the rest of the page.
 
-### **3. React Fiber Architecture (The Smart Scheduler)**
+## **3. React Fiber Architecture (The Smart Scheduler)**
 
 Before React 16, the engine React used to do this reconciliation was called the "Stack Reconciler." It had a major flaw: once it started comparing the Virtual DOMs, it couldn't stop. If it was working on a huge list of items, it would freeze the browser until it was done.
 
@@ -28,7 +28,7 @@ Before React 16, the engine React used to do this reconciliation was called the 
 * **Prioritization:** It acts like a smart task manager. It can prioritize urgent updates (like a user typing in an input field or a smooth animation) over less urgent updates (like rendering a massive list of data coming back from a server).
 * **The Chef Analogy:** Imagine a chef (React) chopping 100 carrots (rendering a big list). Suddenly, an urgent order for a steak comes in (user types in an input). The old Stack architecture would force the chef to finish all 100 carrots before starting the steak. The Fiber architecture allows the chef to pause chopping, cook the steak, and then go back to the carrots exactly where they left off.
 
-### **4. Render Phase vs. Commit Phase (The Two-Step Dance)**
+## **4. Render Phase vs. Commit Phase (The Two-Step Dance)**
 
 Because Fiber allows React to pause and prioritize work, the update cycle had to be split into two distinct phases:
 
@@ -44,7 +44,7 @@ Because Fiber allows React to pause and prioritize work, the update cycle had to
 
 ---
 
-### **Summary of the Flow**
+## **Summary of the Flow**
 When a user clicks a button to update state:
 1. React starts the **Render Phase** (powered by **Fiber**).
 2. It generates a new **Virtual DOM**.
@@ -85,16 +85,17 @@ Best for... | API calls, event listeners, logging. | Measuring DOM elements (wid
 </body>
 </html>
 
-1. UseEffect - Doesn't block the paint, Best for API calls, event listeners, logging.
-1. useLayoutEffect- Slower. It delays the user seeing the page. Measuring DOM elements (width, height, scroll position).
+### 1. UseEffect - Doesn't block the paint, Best for API calls, event listeners, logging.
+### 1. useLayoutEffect- Slower. It delays the user seeing the page. Measuring DOM elements (width, height, scroll position).
 
+## REACT FIBER 
 Think of **React Fiber** as the upgrade from a **single-lane country road** to a **multi-lane smart highway**.
 
 Before Fiber (React 15 and earlier), React used what is now called the **Stack Reconciler**. It worked fine for simple apps, but it had a "blocking" problem that made complex apps feel janky.
 
 ---
 
-### **The Problem: The "Call Stack" Bottleneck**
+## **The Problem: The "Call Stack" Bottleneck**
 
 The old Stack Reconciler was **synchronous and recursive**. Once it started updating a component tree, it couldn't stop until it finished every single component in that branch.
 
@@ -104,19 +105,19 @@ The old Stack Reconciler was **synchronous and recursive**. Once it started upda
 
 ---
 
-### **The Solution: React Fiber (The "Smart Scheduler")**
+## **The Solution: React Fiber (The "Smart Scheduler")**
 
 Fiber was a complete rewrite of React's core algorithm. Its primary goal is **Virtual Stack Frames**. Instead of using the built-in JavaScript call stack (which you can't pause), React built its own "stack" that it can control manually.
 
 Here are the three big problems Fiber solved:
 
-#### **1. Work is Now "Interruptible" (Time Slicing)**
+### **1. Work is Now "Interruptible" (Time Slicing)**
 Fiber breaks the rendering work into tiny units called **Fibers**. 
 * React can work on a chunk of the UI for, say, 10ms.
 * It then "checks in" with the browser: *"Hey, does the user need to click something?"*
 * If there is an urgent task (like a mouse click), React **pauses** the rendering, lets the browser handle the click, and then **resumes** the rendering right where it left off.
 
-#### **2. Priority-Based Updates**
+### **2. Priority-Based Updates**
 Not all updates are created equal. Fiber introduced a ranking system for tasks:
 * **Immediate:** Animations, keyboard input (must be instant).
 * **High:** Data that the user is waiting for.
@@ -125,14 +126,14 @@ Not all updates are created equal. Fiber introduced a ranking system for tasks:
 
 > **Example:** If a background data fetch finishes at the exact same moment a user types a letter, Fiber will pause the data update to ensure the letter appears instantly.
 
-#### **3. The Two-Phase Separation**
+### **3. The Two-Phase Separation**
 As we discussed earlier, Fiber made the **Render Phase** (the "thinking" part) separate from the **Commit Phase** (the "doing" part). 
 * In the old Stack Reconciler, these were tangled together. 
 * In Fiber, React can "discard" a Render Phase if it realizes the work is no longer relevant (e.g., the user navigated away before the list finished rendering).
 
 ---
 
-### **The Real-World Impact**
+## **The Real-World Impact**
 
 Without Fiber, features like **Concurrent Mode**, **Suspense** (loading states), and **Transitions** (`useTransition`) would be impossible. 
 
