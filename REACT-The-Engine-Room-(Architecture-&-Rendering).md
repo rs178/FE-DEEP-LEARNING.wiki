@@ -196,13 +196,23 @@ Without Fiber, features like **Concurrent Mode**, **Suspense** (loading states),
 </html>
 
 # 7. React Optimization: Broken vs. Fixed React.Memo
-When using these tools, the most common mistake is forgetting Referential Equality. If you pass a "new" object or function into a memoized component, the memoization will fail.
+Here is a complete, unified section for your GitHub Wiki. It follows the "Broken vs. Fixed" pattern for all three main optimization tools.
 
-1. React.memo & useMemo (Objects/Arrays)
-The Problem: In JavaScript, [] === [] is false. Every time a parent component renders, any object or array defined inside it is "new," which triggers children to re-render even if the data looks the same.
+I have formatted this to be **extremely safe** for Markdown parsers to ensure it doesn't break when you paste it.
 
-❌ Broken (Re-renders every time)
-JavaScript
+---
+
+# React Optimization: Broken vs. Fixed
+
+When using these tools, the most common mistake is forgetting **Referential Equality**. If you pass a "new" object or function into a memoized component, the memoization will fail.
+
+---
+
+## 1. React.memo & useMemo (Objects/Arrays)
+**The Problem:** In JavaScript, `[] === []` is **false**. Every time a parent component renders, any object or array defined inside it is "new," which triggers children to re-render even if the data looks the same.
+
+### ❌ Broken (Re-renders every time)
+```javascript
 const Child = React.memo(({ data }) => {
   console.log("Child rendered!");
   return <div>{data.Source}</div>;
@@ -221,8 +231,10 @@ function Parent() {
     </>
   );
 }
-✅ Fixed (Stable Reference)
-JavaScript
+```
+
+### ✅ Fixed (Stable Reference)
+```javascript
 function Parent() {
   const [count, setCount] = React.useState(0);
 
@@ -236,11 +248,15 @@ function Parent() {
     </>
   );
 }
-2. React.memo & useCallback (Functions)
-The Problem: Just like objects, functions are recreated on every render. If you pass an inline function to a memoized child, that child will always re-render.
+```
 
-❌ Broken (Re-renders every time)
-JavaScript
+---
+
+## 2. React.memo & useCallback (Functions)
+**The Problem:** Just like objects, functions are recreated on every render. If you pass an inline function to a memoized child, that child will always re-render.
+
+### ❌ Broken (Re-renders every time)
+```javascript
 const Button = React.memo(({ onClick }) => {
   console.log("Button rendered!");
   return <button onClick={onClick}>Click Me</button>;
@@ -259,8 +275,10 @@ function Parent() {
     </>
   );
 }
-✅ Fixed (Stable Function)
-JavaScript
+```
+
+### ✅ Fixed (Stable Function)
+```javascript
 function Parent() {
   const [text, setText] = React.useState("");
 
@@ -276,11 +294,15 @@ function Parent() {
     </>
   );
 }
-3. useMemo (Expensive Calculations)
-The Problem: Running heavy logic (like filtering 5,000 rows) on every single keystroke or unrelated state change.
+```
 
-❌ Broken (Sluggish Performance)
-JavaScript
+---
+
+## 3. useMemo (Expensive Calculations)
+**The Problem:** Running heavy logic (like filtering 5,000 rows) on every single keystroke or unrelated state change.
+
+### ❌ Broken (Sluggish Performance)
+```javascript
 function SearchList({ items }) {
   const [query, setQuery] = React.useState("");
 
@@ -291,8 +313,10 @@ function SearchList({ items }) {
     <input value={query} onChange={e => setQuery(e.target.value)} />
   );
 }
-✅ Fixed (Computed only when needed)
-JavaScript
+```
+
+### ✅ Fixed (Computed only when needed)
+```javascript
 function SearchList({ items }) {
   const [query, setQuery] = React.useState("");
 
@@ -305,3 +329,8 @@ function SearchList({ items }) {
     <input value={query} onChange={e => setQuery(e.target.value)} />
   );
 }
+```
+
+---
+
+**Would you like me to add a final "Cheat Sheet" table that summarizes exactly when to use each of these?**
