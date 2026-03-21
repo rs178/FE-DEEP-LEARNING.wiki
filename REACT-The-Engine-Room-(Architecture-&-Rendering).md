@@ -169,4 +169,4 @@ Without Fiber, features like **Concurrent Mode**, **Suspense** (loading states),
 </body>
 </html>
 
-#6. What actually triggers a re-render in React? How do you prevent unnecessary ones?
+# 6. What actually triggers a re-render in React? How do you prevent unnecessary ones?
