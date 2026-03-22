@@ -367,3 +367,67 @@ function Tooltip({ targetRect }) {
 ---
 
 **Would you like me to create a "Fetching Data" section showing the best way to handle Loading and Error states in a clean, reusable way?**
+
+# 7. "If you were starting a new enterprise app tomorrow, how would you architect the state management? When do you use Context vs. a global store vs. React Query?"
+# 🏗️ State Architecture: The "Enterprise-Grade" Blueprint (2026)
+
+In a large-scale app, "putting everything in one place" is a recipe for performance death. A modern architecture uses a "Right Tool for the Right Job" approach, splitting state into three distinct layers.
+
+---
+
+### 1. The Three Layers of State
+
+#### Layer 1: Server State (The "TanStack Query" Layer)
+* **What it is:** Anything that comes from an API (Users, Products, Orders).
+* **The Rule:** **NEVER** put API data into a global store (Zustand/Redux) manually.
+* **Why:** Libraries like **TanStack Query** or **SWR** handle caching, background refetching, loading states, and "stale-while-revalidate" automatically. If you put this in Zustand, you have to write all that logic yourself.
+
+#### Layer 2: Global UI State (The "Zustand" Layer)
+* **What it is:** Data that many unrelated components need, but isn't from an API.
+* **Examples:** Is the sidebar open? What is the current Step in a 5-step checkout? Shopping cart items.
+* **Why Zustand:** It is faster than Context because it avoids "The Provider Problem" (re-rendering the whole tree). It’s also easier to debug and test than Redux.
+
+#### Layer 3: Low-Frequency Settings (The "Context" Layer)
+* **What it is:** "Set it and forget it" data.
+* **Examples:** Current Theme (Dark/Light), User Language (EN/ES), Authentication Status.
+* **Why Context:** These values rarely change. When they do, a full-app re-render is usually acceptable (e.g., the whole app needs to flip to Dark Mode anyway).
+
+---
+
+### 2. The Decision Flowchart
+
+| Scenario | Use This: | Why? |
+| :--- | :--- | :--- |
+| **Fetching a list of Users** | **React Query** | Handles caching & loading automatically. |
+| **A Multi-step Form** | **Zustand** | Easy to share data between Step 1 and Step 5. |
+| **Dark Mode / Theme** | **Context API** | Low-frequency; built into React. |
+| **Input field "Value"** | **useState** | Keep it local! Don't make it global unless necessary. |
+| **Complex Modal Logic** | **Zustand** | Avoids passing `isOpen` through 10 layers of props. |
+
+---
+
+### 3. 🛡️ The "Rules of Architecture" for Teams
+
+1.  **Colocate by Default:** Start with `useState` in the component. Only move it "up" if another component actually needs it.
+2.  **Avoid "Store Soup":** Don't create one massive `useAppStore`. Create small, logical stores (e.g., `useCartStore`, `useUIStore`).
+3.  **Selectors are Mandatory:** In Zustand, always use selectors:
+    ```javascript
+    // ✅ GOOD: Only re-renders when 'count' changes
+    const count = useStore(state => state.count);
+    
+    // ❌ BAD: Re-renders when ANY value in the store changes
+    const state = useStore(); 
+    ```
+4.  **No Logic in Components:** Put the "How" (the math/logic) in the Store or a Custom Hook. Keep the Component focused on the "What" (the UI).
+
+---
+
+### 🏁 Summary Checklist
+- [ ] **API Data?** → Use TanStack Query.
+- [ ] **Complex/Frequent UI State?** → Use Zustand.
+- [ ] **Global/Static Settings?** → Use Context.
+- [ ] **Local/Transient Data?** → Use useState/useReducer.
+
+---
+
+**Would you like me to create a "Zustand Store Template" that includes best practices like Actions, Selectors, and LocalStorage persistence?**
