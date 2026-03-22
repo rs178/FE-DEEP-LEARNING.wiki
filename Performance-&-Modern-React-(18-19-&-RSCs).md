@@ -75,3 +75,49 @@ function FollowButton({ id }) {
 1. Use Server Components (Default) for: Fetching data, static layouts, headers/footers, SEO-heavy content.
 
 1. Use Client Components ("use client") for: Forms, Buttons with onClick, Search bars with useState, anything that needs a useEffect.
+
+# 2."How does useTransition or useDeferredValue work? Give me a real-world use case for them."
+# ⚡ Concurrent React: useTransition vs. useDeferredValue
+
+Introduced in React 18, these hooks allow you to mark specific UI updates as "low priority." This keeps your app responsive even when performing heavy rendering tasks.
+
+---
+
+### 1. The Core Concept: Interruptible Rendering
+Before these hooks, React was "blocking." If a large list was rendering, the user couldn't type in an input field until the list finished. Now, React can "pause" the heavy work to handle a user click or keystroke immediately.
+
+---
+
+### 2. useTransition: Manual Priority
+Use `useTransition` when you have a specific **action** (like a button click or a filter change) that triggers a heavy update.
+
+* **The Hook:** `const [isPending, startTransition] = useTransition();`
+* **The Logic:** You wrap the state setter inside `startTransition`.
+
+#### 🏢 Real-World Use Case: Tab Switching
+Imagine a Dashboard with a "Summary" tab (fast) and a "Detailed Reports" tab (heavy with 50 charts).
+* **Without it:** Clicking "Reports" freezes the UI for 2 seconds. The app feels "janky."
+* **With it:** Clicking "Reports" keeps the "Summary" tab visible and interactive while the charts render in the background. You can use `isPending` to show a small loading spinner in the corner.
+
+```javascript
+function TabContainer() {
+  const [isPending, startTransition] = useTransition();
+  const [tab, setTab] = useState('about');
+
+  function selectTab(nextTab) {
+    // Mark the tab switch as non-urgent
+    startTransition(() => {
+      setTab(nextTab);
+    });
+  }
+
+  return (
+    <div>
+      <TabButton onClick={() => selectTab('about')}>About</TabButton>
+      <TabButton onClick={() => selectTab('posts')}>Posts (Heavy)</TabButton>
+      
+      {isPending && <p>Loading heavy content...</p>}
+      <TabContent tab={tab} />
+    </div>
+  );
+}``
