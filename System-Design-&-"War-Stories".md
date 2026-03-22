@@ -78,3 +78,94 @@ test('it updates the count when clicked', async () => {
 - [ ] **Types:** Are we using `any`? → Fix your **TypeScript** interfaces for better scalability.
 
 **Would you like me to create a "Next.js Image Optimization" guide to help you hit those LCP (Largest Contentful Paint) targets?**
+
+# 2. "How would you design the folder structure and architecture for a massive, multi-team React application?"
+
+## 🏛️ Enterprise React Architecture: The "Feature-First" Blueprint
+
+When scaling to dozens of teams and hundreds of components, the traditional `components/`, `hooks/`, and `pages/` structure collapses. In 2026, the industry standard is **Feature-Based Colocation** within a **Monorepo**.
+
+---
+
+### ## 1. The High-Level Monorepo Structure (Turborepo/Nx)
+
+Instead of one giant app, split your codebase into **Apps** (deployable targets) and **Packages** (shared code).
+
+```text
+/my-enterprise-repo
+  ├── apps/
+  │   ├── customer-portal/       # Next.js App
+  │   └── admin-dashboard/       # Next.js App
+  ├── packages/
+  │   ├── ui-kit/               # Shared Design System (Tailwind/Radix)
+  │   ├── utils/                # Shared logic (date-fns, formatting)
+  │   ├── config/               # Shared ESLint, TSConfig, Prettier
+  │   └── api-client/           # Shared TanStack Query hooks/Axios
+  └── package.json
+```
+
+---
+
+### ## 2. The "Feature-First" Internal App Structure
+
+Inside each app, organize code by **Domain/Feature** rather than by file type. This allows teams to "own" a specific folder without stepping on each other.
+
+```text
+/apps/customer-portal/src
+  ├── assets/                   # Global static files
+  ├── components/               # Cross-feature components (Layout, Navbar)
+  ├── features/                 # THE CORE: Domain-specific logic
+  │   ├── authentication/
+  │   │   ├── api/              # Feature-specific hooks (useLogin)
+  │   │   ├── components/       # LoginForm, SocialButtons
+  │   │   ├── types/            # Auth-specific TS interfaces
+  │   │   └── index.ts          # THE PUBLIC API for this feature
+  │   ├── shopping-cart/
+  │   └── user-profile/
+  ├── hooks/                    # Truly global hooks (useLocalStorage)
+  ├── providers/                # Global Context providers
+  └── store/                    # Global UI state (Zustand)
+```
+
+---
+
+### ## 3. The "Public API" Rule (index.ts)
+
+To prevent "spaghetti code," each feature folder should have an `index.ts`. Other features can **only** import from that file. 
+
+```javascript
+// ✅ GOOD: Importing from the feature's public API
+import { UserAvatar } from '@/features/user-profile';
+
+// ❌ BAD: Reaching deep into another feature's internals
+import { UserAvatar } from '@/features/user-profile/components/UserAvatar';
+```
+* **Why:** This allows you to refactor the internals of a feature (move files, rename components) without breaking the rest of the app, as long as the `index.ts` export stays the same.
+
+---
+
+### ## 4. Managing Global vs. Feature State
+
+| State Type | Management Tool | Strategy |
+| :--- | :--- | :--- |
+| **Server Data** | **TanStack Query** | Keep hooks inside `features/[name]/api/`. |
+| **Global UI** | **Zustand** | One store in `src/store/` for truly global flags. |
+| **Feature UI** | **Local State** | Keep `useState` or `useReducer` inside the feature. |
+
+---
+
+### ## 5. Dependency Rules for Teams
+
+In a massive app, you must enforce boundaries to prevent circular dependencies:
+1. **Features cannot import from other Features.** If `Feature A` and `Feature B` both need a component, move that component to the global `src/components/` or a shared package.
+2. **Apps cannot import from other Apps.** All shared code must live in the `packages/` directory.
+
+---
+
+### ## 🏁 Architectural Checklist
+- [ ] **Colocation:** Are my styles, tests, and hooks inside the feature folder?
+- [ ] **Barrel Files:** Does every feature have an `index.ts` entry point?
+- [ ] **Monorepo:** Are we sharing our Design System as a separate package?
+- [ ] **Bounded Contexts:** Can I delete a feature folder without the whole app crashing?
+
+**Would you like me to create a "Next.js Image Optimization" guide to help you hit those LCP (Largest Contentful Paint) targets?**
