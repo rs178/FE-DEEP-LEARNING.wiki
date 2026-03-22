@@ -295,3 +295,75 @@ Use this checklist before shipping any major feature to ensure your code is clea
 * [React.dev - Thinking in React](https://react.dev/learn/thinking-in-react)
 * [React.dev - Scaling Up with Reducer and Context](https://react.dev/learn/scaling-up-with-reducer-and-context)
 * [Zustand Documentation](https://docs.pmnd.rs/zustand/getting-started/introduction)
+
+# 6. useEffect vs useLayoutEffect
+
+# 📏 useEffect vs. useLayoutEffect: The Visual Difference
+
+Most of the time, you should use `useEffect`. However, there are specific "flicker" scenarios where `useLayoutEffect` is the only solution.
+
+---
+
+### 1. The Core Difference: Timing
+* **`useEffect` (Asynchronous):** Runs **after** the browser has painted the screen. The user sees the initial render first, then the effect runs.
+* **`useLayoutEffect` (Synchronous):** Runs **before** the browser paints the screen. It blocks the visual update until the code inside finishes.
+
+---
+
+### 2. ✅ When to STRICTLY use useLayoutEffect
+You should only use this hook if your code **physically changes the UI** (measuring or moving elements).
+
+#### Scenario: Measuring DOM Elements
+If you need to know the exact width/height of a div to position a tooltip or a popover, `useEffect` will cause a "jump."
+
+* **❌ With `useEffect`:**
+  1. React renders the tooltip at position `0,0`.
+  2. Browser paints (User sees tooltip in the wrong spot for a split second).
+  3. Effect runs, measures the button, calculates the new position.
+  4. React re-renders; User sees the tooltip "jump" to the correct spot.
+
+* **✅ With `useLayoutEffect`:**
+  1. React renders the tooltip.
+  2. **Before the user sees anything**, the hook measures the button and updates the position.
+  3. Browser paints the final, correct position.
+  4. **Result:** No flicker.
+
+---
+
+### 3. 🛠️ Code Example: The Tooltip Fix
+```javascript
+function Tooltip({ targetRect }) {
+  const [position, setPosition] = useState({ top: 0, left: 0 });
+  const ref = useRef();
+
+  useLayoutEffect(() => {
+    // Measure the actual tooltip size before the user sees it
+    const { height } = ref.current.getBoundingClientRect();
+    
+    // Adjust position based on measurement
+    setPosition({
+      top: targetRect.bottom + 10,
+      left: targetRect.left
+    });
+  }, [targetRect]); // Blocks painting until position is set
+
+  return <div ref={ref} style={{ top: position.top, left: position.left }}>...</div>;
+}
+```
+
+---
+
+### 4. ⚠️ Why you should NOT use it for everything
+* **Performance:** Because it is synchronous, it **blocks the browser** from showing anything on the screen until it finishes. If you do heavy math or API calls here, your app will feel frozen.
+* **SSR (Server-Side Rendering):** `useLayoutEffect` will trigger a warning in Next.js or Remix because the server doesn't have a "layout" to measure.
+
+---
+
+### 🏁 Summary: The Decision Rule
+* Is the user going to see a **visual flicker** if this runs 20ms later? 
+    * **YES:** Use `useLayoutEffect`.
+    * **NO:** Use `useEffect`.
+
+---
+
+**Would you like me to create a "Fetching Data" section showing the best way to handle Loading and Error states in a clean, reusable way?**
