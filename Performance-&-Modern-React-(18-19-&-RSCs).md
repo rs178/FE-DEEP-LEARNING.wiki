@@ -413,3 +413,87 @@ function handleClick() {
 - [ ] Did I verify my async state updates are grouping correctly in the **React Profiler**?
 
 **Would you like me to create a "Next.js Image Optimization" guide to help you hit those LCP (Largest Contentful Paint) targets we discussed in the Performance Budget?**
+# 5. Topics to Refresh: Concurrent rendering, Suspense, Transitions, React Server Components (RSCs), SSR vs. SSG vs. CSR.
+
+## 🚀 React 2026 Core Concepts: The "Modern Era" Refresh
+
+The React ecosystem has shifted from "Client-First" to a "Server-First, Client-Augmented" model. Here is a breakdown of the core architectural pillars you need to know.
+
+---
+
+### ## 1. Rendering Strategies: SSR vs. SSG vs. CSR vs. ISR
+
+Choosing the right rendering strategy is the most important architectural decision you will make.
+
+| Strategy | Full Name | When to Use | The "User Experience" |
+| :--- | :--- | :--- | :--- |
+| **CSR** | Client-Side Rendering | Dashboards, Auth-only apps. | Blank screen → Spinner → Content. |
+| **SSR** | Server-Side Rendering | Dynamic content (News, Feeds). | Content shows fast, then "Hydrates." |
+| **SSG** | Static Site Generation | Marketing, Docs, Blogs. | Near-instant. Static HTML from a CDN. |
+| **ISR** | Incremental Static Regeneration | Large E-commerce (10k+ items). | SSG speed, but updates in background. |
+
+---
+
+### ## 2. React Server Components (RSCs)
+RSCs are the biggest change in React's history. They allow components to stay **only** on the server.
+
+* **The Key Shift:** Components can now be `async` and fetch data directly from a database.
+* **Bundle Size:** RSCs ship **zero** JavaScript to the client. Only the rendered UI (in a special JSON format) is sent.
+* **The Boundary:** You use `"use client"` at the top of a file to opt-in to interactivity (State, Effects, Browser APIs).
+
+```javascript
+// ✅ Server Component (Default)
+async function ProductList() {
+  const products = await db.query('SELECT * FROM products'); // Direct DB access!
+  
+  return (
+    <div>
+      {products.map(p => <ProductCard key={p.id} data={p} />)}
+      <InteractiveFilter /> {/* Client Component inside Server Component */}
+    </div>
+  );
+}
+```
+
+---
+
+### ## 3. Suspense & Concurrent Rendering
+Concurrent rendering is the "engine" that allows React to work on multiple tasks at once without blocking the main thread.
+
+* **Suspense:** A declarative way to handle loading states. Instead of `if (loading) return <Spinner />`, you wrap the component in `<Suspense>`.
+* **The Benefit:** It allows "Streaming." The server can send the Header and Footer immediately, then "stream" the heavy middle content as soon as the data is ready.
+
+```javascript
+<Suspense fallback={<SkeletonLoader />}>
+  <HeavyDataComponent />
+</Suspense>
+```
+
+---
+
+### ## 4. Transitions (useTransition & useDeferredValue)
+Transitions tell React: "This update is not urgent. If the user clicks something else, stop working on this and handle the click first."
+
+* **Priority:** Urgent (Typing, Clicking) vs. Non-Urgent (Filtering a list, Changing tabs).
+* **Fixes "Jank":** It prevents the UI from freezing during heavy renders.
+
+---
+
+### ## 5. The "Modern Flow" Summary Table
+
+| Feature | Where it runs | Key Benefit |
+| :--- | :--- | :--- |
+| **RSC** | Server Only | Direct DB access, 0kb JS bundle. |
+| **SSR** | Server + Client | Fast initial HTML for SEO. |
+| **Suspense** | Both | Streaming UI and handled loading states. |
+| **Transitions** | Client | Non-blocking, responsive UI. |
+
+---
+
+### ## 🏁 Refresh Checklist
+- [ ] **Can I fetch this on the Server?** → Use a Server Component.
+- [ ] **Does it need `useState`?** → Add `"use client"`.
+- [ ] **Is the data slow?** → Wrap in `<Suspense>`.
+- [ ] **Is the UI lagging?** → Wrap the setter in `startTransition`.
+
+**Would you like me to create a "Next.js Image Optimization" guide to help you hit those LCP (Largest Contentful Paint) targets we discussed?**
