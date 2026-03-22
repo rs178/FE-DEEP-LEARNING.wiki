@@ -70,3 +70,8 @@ function FollowButton({ id }) {
   );
 }
 
+```
+### 🏁 When to use which?
+1. Use Server Components (Default) for: Fetching data, static layouts, headers/footers, SEO-heavy content.
+
+1. Use Client Components ("use client") for: Forms, Buttons with onClick, Search bars with useState, anything that needs a useEffect.
