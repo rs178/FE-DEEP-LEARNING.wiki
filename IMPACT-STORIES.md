@@ -49,3 +49,13 @@ Even with named imports, many bundlers (depending on config) may still pull in t
 
 Must be using ES modules
 Doesn’t work well in some older Node/CommonJS setups
+
+***
+
+Here’s a tight 5-line version you can deliver in interviews:
+
+1. I led a frontend performance initiative at ~2M users where a 1KB increase translated to ~2GB extra bandwidth.
+1. During a 5x spike, I debugged CDN metrics and identified a gzip/Brotli compression misconfiguration, reducing bandwidth by 80%+.
+1. I then migrated from Webpack 4 to 5 to leverage better tree-shaking and caching.
+1. I optimized dependencies by refactoring Lodash and core-js imports and removing jQuery and unused global CSS.
+1. I also added code splitting for heavy features, significantly improving load time and reducing overall bundle size.
