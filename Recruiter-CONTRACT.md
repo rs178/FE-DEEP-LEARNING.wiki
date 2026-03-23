@@ -115,7 +115,8 @@ Providing feedback states like loading, partial responses, or confidence indicat
 Ensuring results are explainable and easy to refine
 
 For example, in a search experience, AI could enhance query understanding or provide summarized results, but the UI should still give users control to explore and refine.
-# PERFORMANCE
+
+# PERFORMANCE Narrative
 ### Performance Optimization Narrative: The 2GB Impact
 
 When discussing performance in a Senior-level interview, the most effective approach is to lead with the **scale of the impact** before diving into the **technical implementation**. You can frame your recent work using the following structure:
