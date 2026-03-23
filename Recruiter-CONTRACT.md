@@ -161,3 +161,57 @@ Be prepared to explain one specific challenge you faced during these migrations.
 Since you are discussing "1KB = 2GB," interviewers might ask about the **financial or performance cost**. Be ready to mention how this reduced LCP (Largest Contentful Paint) for users on slower networks or reduced CDN egress costs for the organization.
 
 Would you like me to help you draft a specific response for a "Tell me about a time you improved performance" behavioral question based on these points?
+#PERFORMANCE NARRATIVE
+### Performance Optimization Narrative: The 2GB Impact & Production Recovery
+
+In a Senior-level interview, this narrative demonstrates your ability to bridge the gap between low-level technical fixes and high-level infrastructure costs. Use the following structure to tell the story of how you stabilized a major bandwidth crisis while modernizing the codebase.
+
+---
+
+#### 1. The High-Level Impact (The "Hook")
+Lead with the scale. At 2,000,000 monthly visitors, any inefficiency is magnified exponentially.
+
+* **Key Talking Point:** "I recently led a performance initiative where I identified that even a 1KB bundle increase resulted in nearly 2GB of extra bandwidth. This became a critical focus after we discovered a production anomaly where bandwidth usage for core assets spiked by 5x to 10x despite stable traffic."
+
+---
+
+#### 2. The Crisis: The "5x Bandwidth Spike" Investigation
+Showcase your debugging skills and cross-functional collaboration with backend/SRE teams.
+
+* **The Problem:** Backend metrics showed bandwidth jumping from **0.29TB to 1.82TB** for key assets (header, footer, vendor.js) while application hits remained constant at ~2.2M. 
+* **The Root Cause:** I audited our CDN (Akamai) efficiency and identified a **cache-bypass/compression failure**. Assets were being served uncompressed (missing Gzip/Brotli) due to a connection failure/misconfiguration, forcing the origin to serve raw, heavy files to millions of users.
+* **The Fix:** I worked to restore proper compression protocols and tightened caching rules to ensure the edge was serving optimized versions.
+
+---
+
+#### 3. Strategic Modernization (The Long-Term "What")
+Explain how you used that momentum to aggressively prune legacy debt across multiple releases.
+
+* **Build System Evolution:**
+    * Migrated the build toolchain from **Webpack 4 to 5**, leveraging improved persistent caching and better tree-shaking.
+* **Dependency Pruning & Tree Shaking:**
+    * Refactored **Lodash** and **Core-js** imports. I moved from "import all" patterns to `useBuiltIns: 'usage'`, ensuring we only polyfilled what was strictly used.
+    * Removed **jQuery** and purged legacy **vendor.css** from global requests to streamline the critical rendering path.
+* **Code Splitting & Granular Bundling:**
+    * Decoupled heavy utility tools (like calculators) into their own **independent bundles**, ensuring the main entry point remained lean for the initial load.
+
+---
+
+#### 4. Deep Dive Examples (The "How")
+* **The Core-js Challenge:** Mention auditing the bundle to find that global polyfill imports were bloating the vendor chunk and automating the fix via Babel configuration.
+* **CSS Debt:** Discuss the process of identifying which parts of the `vendor.css` were truly global versus component-specific.
+
+---
+
+### Key Metrics to Highlight
+* **Traffic Scale:** 2,000,000 visitors.
+* **Bandwidth Recovery:** Reduced transfer from **1.82TB back to 0.29TB** (84% reduction).
+* **Efficiency Ratio:** 1KB reduction = 2GB bandwidth saved.
+* **Tech Stack:** Webpack 5, Core-js (Polyfill optimization), Lodash (Tree-shaking), Akamai/CDN.
+
+---
+
+### Pro-Tip for the Interview
+When you mention the **0.29TB to 1.82TB** jump, emphasize that you looked at "Edge Hits vs. Bandwidth." This shows you understand that if hits are stable but bandwidth grows, the issue is **payload size or compression**, not increased user activity.
+
+Would you like me to help you prepare for a follow-up question on how you coordinated the Webpack 5 migration across multiple releases?
