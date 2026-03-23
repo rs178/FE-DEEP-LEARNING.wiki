@@ -115,3 +115,49 @@ Providing feedback states like loading, partial responses, or confidence indicat
 Ensuring results are explainable and easy to refine
 
 For example, in a search experience, AI could enhance query understanding or provide summarized results, but the UI should still give users control to explore and refine.
+# PERFORMANCE
+### Performance Optimization Narrative: The 2GB Impact
+
+When discussing performance in a Senior-level interview, the most effective approach is to lead with the **scale of the impact** before diving into the **technical implementation**. You can frame your recent work using the following structure:
+
+---
+
+#### 1. The High-Level Impact (The "Hook")
+Start with the "Why." At a scale of 2,000,000 visitors, small technical shifts have massive infrastructure implications.
+
+* **Key Talking Point:** "I focused on a series of bundle optimizations where even a 1KB reduction in assets saved nearly 2GB of total bandwidth per release. My goal was to modernize the build pipeline and aggressively prune legacy dependencies across multiple release cycles."
+
+---
+
+#### 2. Strategic Modernization (The "What")
+Group your technical tasks into logical categories to show you think about the "Big Picture" of the architecture.
+
+* **Build System Evolution:**
+    * Migrated the build toolchain from **Webpack 4 to 5**, leveraging improved persistent caching and better tree-shaking capabilities.
+* **Dependency Pruning & Tree Shaking:**
+    * Refactored **Lodash** and **Core-js** imports. Specifically, I moved from "import all" patterns to `useBuiltIns: 'usage'`, ensuring we only polyfill what is actually used in the codebase.
+    * Successfully removed **jQuery** and cleaned up legacy **vendor.css** from global requests, ensuring users only download the styles necessary for the initial render.
+* **Code Splitting & Granular Bundling:**
+    * Decoupled heavy components (like calculators and utility tools) into their own **independent bundles**. This ensured that the main entry point remained lean while secondary tools were loaded on demand.
+
+---
+
+#### 3. Deep Dive Examples (The "How")
+Be prepared to explain one specific challenge you faced during these migrations.
+
+* **The Lodash/Core-js Challenge:** Mention how you audited the bundle to find that "import all" was bloating the vendor chunk and how you automated the fix.
+* **CSS Debt:** Talk about the process of identifying which parts of the `vendor.css` were truly global versus component-specific.
+
+---
+
+### Key Metrics to Highlight
+* **Scale:** 2,000,000 visitors.
+* **Efficiency:** 1KB = 2GB bandwidth saved.
+* **Tech Stack:** Webpack 5, Core-js (Polyfill optimization), Lodash (Tree-shaking).
+
+---
+
+### Pro-Tip for the Interview
+Since you are discussing "1KB = 2GB," interviewers might ask about the **financial or performance cost**. Be ready to mention how this reduced LCP (Largest Contentful Paint) for users on slower networks or reduced CDN egress costs for the organization.
+
+Would you like me to help you draft a specific response for a "Tell me about a time you improved performance" behavioral question based on these points?
